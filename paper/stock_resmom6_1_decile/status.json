@@ -6,14 +6,14 @@
   {
    "decision_date": "2026-10-30",
    "recomputed_only": [
-    "MET"
+    "DD"
    ],
    "stored_only": [
     "SJM"
    ]
   }
  ],
- "excess_return": -0.0681543620128705,
+ "excess_return": -0.0660232847441592,
  "first_decision": "2026-10-30",
  "holdings": [
   "AES",
@@ -62,17 +62,17 @@
   "DAL",
   "HPQ",
   "AMAT",
+  "DD",
   "LH",
   "INTC",
-  "PRU",
-  "MET"
+  "PRU"
  ],
  "last_decision": "2026-10-30",
  "members_without_bars": [],
  "membership_last_row": "2026-08-18",
- "nav": 93120.14951150576,
+ "nav": 93333.10992661446,
  "rule": "stock_resmom6_1_decile",
  "start": "2026-10-30",
  "state": "running",
- "total_return": -0.06879850488494232
+ "total_return": -0.06666890073385545
 }
