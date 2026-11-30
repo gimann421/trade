@@ -37,12 +37,15 @@ def rule_orders(client, rule: str, since="2026-01-01") -> list:
     from alpaca.trading.enums import QueryOrderStatus
     from alpaca.trading.requests import GetOrdersRequest
 
-    found, after = [], pd.Timestamp(since, tz="UTC").to_pydatetime()
+    found, seen, after = [], set(), pd.Timestamp(since, tz="UTC").to_pydatetime()
     while True:
         batch = client.get_orders(GetOrdersRequest(status=QueryOrderStatus.ALL, limit=500, after=after, direction=Sort.ASC))
         if not batch:
             break
-        found += [o for o in batch if str(o.client_order_id or "").startswith(rule + SEP)]
+        # `after` is inclusive of the boundary order, so the next page repeats it: take each order id once
+        found += [o for o in batch if str(o.client_order_id or "").startswith(rule + SEP)
+                  and (getattr(o, "id", None) is None or o.id not in seen)]
+        seen.update(o.id for o in batch if getattr(o, "id", None) is not None)
         last = max(pd.Timestamp(o.submitted_at) for o in batch)
         if len(batch) < 500:
             break
