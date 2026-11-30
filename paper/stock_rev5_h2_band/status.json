@@ -1,6 +1,6 @@
 {
- "asof": "2026-11-27",
- "benchmark_nav": 101858.99392090036,
+ "asof": "2026-11-30",
+ "benchmark_nav": 101728.56708548983,
  "decisions": 16,
  "decisions_changed_since_recorded": [
   {
@@ -22,7 +22,7 @@
    ],
    "stored_only": [
     "BG",
-    "LVS"
+    "HUBB"
    ]
   },
   {
@@ -55,7 +55,7 @@
    ]
   }
  ],
- "excess_return": -0.020951881945858064,
+ "excess_return": 0.008710679977468994,
  "first_decision": "2026-10-15",
  "holdings": [
   "AMAT",
@@ -84,10 +84,10 @@
  ],
  "kind": "snapshot",
  "last_decision": "2026-11-27",
- "nav": 99724.85630514579,
+ "nav": 102614.69207793802,
  "rule": "stock_rev5_h2_band",
  "start": "2026-10-15",
  "state": "running",
  "strategy_rule": "rev5_h2_band_s",
- "total_return": -0.002751436948542074
+ "total_return": 0.02614692077938008
 }
