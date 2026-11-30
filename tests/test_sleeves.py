@@ -316,3 +316,17 @@ def test_stored_snapshot_is_put_on_the_split_adjusted_footing():
     out = unsplit_snapshot(snap, close)
     assert out["SNDK"] == pytest.approx(1394.0 / 8)
     assert out["AAA"] == 101.0 and out["BBB"] == 50.0
+
+
+def test_rule_orders_count_the_order_at_a_page_boundary_once():
+    """The broker's `after` filter includes the boundary order, so page two repeats it; it must not be counted twice."""
+    base = pd.Timestamp("2026-10-01", tz="UTC")
+    every = [SimpleNamespace(id=f"id{i}", client_order_id=f"ruleA__d{i}__AAA__buy", symbol="AAA", side="buy", status="filled",
+                             filled_qty="1", submitted_at=base + pd.Timedelta(minutes=i)) for i in range(620)]
+
+    def get_orders(request):
+        later = [o for o in every if pd.Timestamp(o.submitted_at) >= pd.Timestamp(request.after)]
+        return later[:request.limit]
+
+    out = sleeves.rule_orders(SimpleNamespace(get_orders=get_orders), "ruleA", since="2026-09-01")
+    assert len(out) == 620 and sleeves.sleeve_shares(out) == {"AAA": 620.0}
