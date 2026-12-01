@@ -55,6 +55,11 @@ def fill_pending(store: Store, now: datetime) -> int:
     return n
 
 
+def _stamp(store: Store, now: datetime) -> datetime:
+    """Decision timestamp for one order: planning many orders can outlast the anti-backdating tolerance, so stamp each at the real time."""
+    return max(now, store._clock())
+
+
 def run_sleeve(store: Store, now: datetime, symbols: list[str]) -> dict:
     """Fill what is fillable, then (first run, or first session of a new month) re-target G1. Idempotent per decision month."""
     acct = ensure_sleeve(store, now)
@@ -86,7 +91,7 @@ def run_sleeve(store: Store, now: datetime, symbols: list[str]) -> dict:
         side = "BUY" if delta > 0 else "SELL"
         oid = propose_order(store, OrderRequest(acct, i, side, str(abs(delta)), G1_ID, "2",
                                                 f"G1 {month}: target weight {targets.get(i, 0.0):.3f}",
-                                                client_key=f"g1:{month}:{i}:{side}"), now)
+                                                client_key=f"g1:{month}:{i}:{side}"), _stamp(store, now))
         placed.append((i, side, str(abs(delta)), current_state(store, oid).value))
     return {"filled": filled, "decision": month, "targets": {k: round(v, 4) for k, v in targets.items()}, "orders": placed}
 
@@ -112,6 +117,6 @@ def shadow_ideas(store: Store, now: datetime, symbols: list[str], max_new: int =
         if store.conn.execute("SELECT 1 FROM orders WHERE account_id=? AND client_key=?", (sh, key)).fetchone():
             continue                  # already pre-registered this month (the price, hence the size, moves daily; the decision stands)
         oid = propose_order(store, OrderRequest(sh, idea.instrument_id, "BUY", str(qty), "G1_shadow_ideas", "2", idea.rationale,
-                                                client_key=key), now, fallback_marks)
+                                                client_key=key), _stamp(store, now), fallback_marks)
         out.append((idea.instrument_id, str(qty), current_state(store, oid).value))
     return {"orders": out}
