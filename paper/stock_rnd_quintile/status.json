@@ -1,9 +1,9 @@
 {
- "asof": "2026-11-30",
- "benchmark_nav": 97728.70919740226,
+ "asof": "2026-12-01",
+ "benchmark_nav": 98968.56814949759,
  "caveat": "Picks are almost all technology, health-care and chemicals names (SIC 28, 35-38, 73); outside them the 2017-22 backtest edge was +0.6%. Universe is current S&P 500 members with an R&D tag (survivorship). 190 hypotheses tested.",
  "decisions": 2,
- "excess_return": -0.03339463394071185,
+ "excess_return": -0.02869126130440991,
  "first_decision": "2026-10-30",
  "holdings": [
   "AAPL",
@@ -48,11 +48,11 @@
  ],
  "last_decision": "2026-11-30",
  "membership_last_row": "2026-08-18",
- "nav": 94465.09472825674,
+ "nav": 96129.03509979705,
  "rule": "stock_rnd_quintile",
  "scored": 196,
  "start": "2026-10-30",
  "state": "running",
  "strategy_rule": "rnd_quintile",
- "total_return": -0.05534905271743262
+ "total_return": -0.038709649002029445
 }

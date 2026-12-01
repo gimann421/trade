@@ -1,17 +1,8 @@
 {
- "asof": "2026-11-30",
- "benchmark_nav": 102078.70673592719,
+ "asof": "2026-12-01",
+ "benchmark_nav": 102615.80469994772,
  "decisions": 11,
  "decisions_changed_since_recorded": [
-  {
-   "decision_date": "2026-10-21",
-   "recomputed_only": [
-    "CTVA"
-   ],
-   "stored_only": [
-    "SCHW"
-   ]
-  },
   {
    "decision_date": "2026-10-29",
    "recomputed_only": [
@@ -22,14 +13,21 @@
    ]
   },
   {
-   "decision_date": "2026-11-11",
+   "decision_date": "2026-11-06",
    "recomputed_only": [
-    "IRM",
-    "NKE"
+    "HPQ"
    ],
    "stored_only": [
-    "FANG",
-    "TJX"
+    "FANG"
+   ]
+  },
+  {
+   "decision_date": "2026-11-11",
+   "recomputed_only": [
+    "IRM"
+   ],
+   "stored_only": [
+    "FANG"
    ]
   },
   {
@@ -49,9 +47,18 @@
    "stored_only": [
     "MCHP"
    ]
+  },
+  {
+   "decision_date": "2026-11-30",
+   "recomputed_only": [
+    "KIM"
+   ],
+   "stored_only": [
+    "CTVA"
+   ]
   }
  ],
- "excess_return": 0.03689368466005227,
+ "excess_return": 0.03165091903103523,
  "first_decision": "2026-10-16",
  "holdings": [
   "ACGL",
@@ -107,10 +114,10 @@
  ],
  "kind": "snapshot",
  "last_decision": "2026-11-30",
- "nav": 105844.76635274844,
+ "nav": 105863.68922581029,
  "rule": "stock_rev5_h3_band40",
  "start": "2026-10-16",
  "state": "running",
  "strategy_rule": "rev5_h3_band40_s",
- "total_return": 0.05844766352748443
+ "total_return": 0.05863689225810287
 }
