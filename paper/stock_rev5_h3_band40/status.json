@@ -1,6 +1,6 @@
 {
- "asof": "2026-12-01",
- "benchmark_nav": 102615.80469994772,
+ "asof": "2026-12-02",
+ "benchmark_nav": 102965.51724860724,
  "decisions": 11,
  "decisions_changed_since_recorded": [
   {
@@ -49,6 +49,15 @@
    ]
   },
   {
+   "decision_date": "2026-11-24",
+   "recomputed_only": [
+    "CNC"
+   ],
+   "stored_only": [
+    "NVDA"
+   ]
+  },
+  {
    "decision_date": "2026-11-30",
    "recomputed_only": [
     "KIM"
@@ -58,7 +67,7 @@
    ]
   }
  ],
- "excess_return": 0.03165091903103523,
+ "excess_return": 0.03343446845527387,
  "first_decision": "2026-10-16",
  "holdings": [
   "ACGL",
@@ -114,10 +123,10 @@
  ],
  "kind": "snapshot",
  "last_decision": "2026-11-30",
- "nav": 105863.68922581029,
+ "nav": 106408.11458703675,
  "rule": "stock_rev5_h3_band40",
  "start": "2026-10-16",
  "state": "running",
  "strategy_rule": "rev5_h3_band40_s",
- "total_return": 0.05863689225810287
+ "total_return": 0.0640811458703674
 }

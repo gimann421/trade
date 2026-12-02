@@ -1,6 +1,6 @@
 {
- "asof": "2026-12-01",
- "benchmark_nav": 102615.80469994772,
+ "asof": "2026-12-02",
+ "benchmark_nav": 102965.51724860724,
  "decisions": 11,
  "decisions_changed_since_recorded": [
   {
@@ -49,6 +49,15 @@
    ]
   },
   {
+   "decision_date": "2026-11-24",
+   "recomputed_only": [
+    "ANET"
+   ],
+   "stored_only": [
+    "NVDA"
+   ]
+  },
+  {
    "decision_date": "2026-11-30",
    "recomputed_only": [
     "TAP"
@@ -58,7 +67,7 @@
    ]
   }
  ],
- "excess_return": 0.04114023870209382,
+ "excess_return": 0.04294717842943929,
  "first_decision": "2026-10-16",
  "holdings": [
   "ACGL",
@@ -114,10 +123,10 @@
  ],
  "kind": "snapshot",
  "last_decision": "2026-11-30",
- "nav": 106837.44339991102,
+ "nav": 107387.59568996268,
  "rule": "stock_rev5_h3_band40_vixscale",
  "start": "2026-10-16",
  "state": "running",
  "strategy_rule": "rev5_h3_band40_vixscale_s",
- "total_return": 0.06837443399911014
+ "total_return": 0.07387595689962678
 }
