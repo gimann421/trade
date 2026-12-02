@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-02",
- "benchmark_nav": 102965.51724860724,
+ "benchmark_nav": 102965.51724860726,
  "decisions": 11,
  "decisions_changed_since_recorded": [
   {
@@ -67,7 +67,7 @@
    ]
   }
  ],
- "excess_return": 0.04294717842943929,
+ "excess_return": 0.04294717842943907,
  "first_decision": "2026-10-16",
  "holdings": [
   "ACGL",
