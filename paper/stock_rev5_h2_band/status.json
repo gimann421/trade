@@ -1,6 +1,6 @@
 {
- "asof": "2026-12-03",
- "benchmark_nav": 102840.18902674357,
+ "asof": "2026-12-04",
+ "benchmark_nav": 102687.5824000428,
  "decisions": 18,
  "decisions_changed_since_recorded": [
   {
@@ -66,9 +66,27 @@
     "MCHP",
     "NKE"
    ]
+  },
+  {
+   "decision_date": "2026-11-24",
+   "recomputed_only": [
+    "ACN"
+   ],
+   "stored_only": [
+    "ELV"
+   ]
+  },
+  {
+   "decision_date": "2026-12-01",
+   "recomputed_only": [
+    "ZTS"
+   ],
+   "stored_only": [
+    "KIM"
+   ]
   }
  ],
- "excess_return": 0.040664826511832564,
+ "excess_return": 0.04962398621628927,
  "first_decision": "2026-10-15",
  "holdings": [
   "ABBV",
@@ -124,10 +142,10 @@
  ],
  "kind": "snapshot",
  "last_decision": "2026-12-03",
- "nav": 107022.16747196016,
+ "nav": 107783.34957364658,
  "rule": "stock_rev5_h2_band",
  "start": "2026-10-15",
  "state": "running",
  "strategy_rule": "rev5_h2_band_s",
- "total_return": 0.07022167471960161
+ "total_return": 0.07783349573646592
 }

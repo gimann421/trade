@@ -1,9 +1,9 @@
 {
- "asof": "2026-12-03",
- "benchmark_nav": 100792.61504138897,
+ "asof": "2026-12-04",
+ "benchmark_nav": 100603.61080873181,
  "decisions": 2,
  "decisions_changed_since_recorded": [],
- "excess_return": -0.02814069293371635,
+ "excess_return": -0.026806319874123963,
  "first_decision": "2026-10-30",
  "holdings": [
   "CRL",
@@ -94,8 +94,8 @@
   "MMM",
   "SJM",
   "LLY",
-  "PYPL",
   "DDOG",
+  "PYPL",
   "WRB",
   "DE",
   "CSX",
@@ -110,9 +110,9 @@
  "last_decision": "2026-11-30",
  "members_without_bars": [],
  "membership_last_row": "2026-08-18",
- "nav": 97956.24101152296,
+ "nav": 97906.79823690107,
  "rule": "stock_resmom6_1_quintile",
  "start": "2026-10-30",
  "state": "running",
- "total_return": -0.020437589884770402
+ "total_return": -0.020932017630989286
 }
