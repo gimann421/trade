@@ -91,7 +91,17 @@ def fetch_closes(symbols, start, end, client=None, batch: int = 100, raw: bool =
         raise DataNotReady("no bars returned")
     closes = pd.concat(frames, axis=1)
     closes.index = pd.DatetimeIndex(pd.to_datetime(closes.index).tz_convert("America/New_York").date)
-    return closes.sort_index().loc[:pd.Timestamp(end)]
+    closes = closes.sort_index().loc[:pd.Timestamp(end)]
+    return drop_bad_price_symbols(closes)
+
+
+def drop_bad_price_symbols(closes: pd.DataFrame) -> pd.DataFrame:
+    """Drop any symbol whose closes include a zero or negative price (a broken adjustment factor in the
+    provider's history, seen for IP in Dec 2026); its returns would be meaningless, so it cannot be picked."""
+    bad = [c for c in closes.columns if (closes[c].dropna() <= 0).any()]
+    if bad:
+        print(f"  NOTE: dropped symbols with non-positive closes (bad adjusted history): {sorted(bad)}", file=sys.stderr)
+    return closes.drop(columns=bad)
 
 
 def load_module(name: str):
