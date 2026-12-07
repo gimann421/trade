@@ -151,3 +151,11 @@ def test_check_plan_applies_the_risk_limits_in_sequence_and_sends_nothing():
     full = pr.plan_orders(picks, prices, {}, set(), budget=100_000.0)
     blocked_full = [o for o in pr.check_plan(full, state, new) if o["violations"]]
     assert 0 < len(blocked_full) < 50 and any("gross exposure" in v for o in blocked_full for v in o["violations"])
+
+
+def test_drop_bad_price_symbols_removes_non_positive_history():
+    import pandas as pd
+    from core.paper_runner import drop_bad_price_symbols
+    closes = pd.DataFrame({"IP": [-42.0, -43.0, 32.0], "AAA": [10.0, 11.0, 12.0], "BBB": [5.0, None, 6.0]})
+    out = drop_bad_price_symbols(closes)
+    assert list(out.columns) == ["AAA", "BBB"]
