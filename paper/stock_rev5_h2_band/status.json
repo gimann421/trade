@@ -1,31 +1,13 @@
 {
  "asof": "2026-12-07",
- "benchmark_nav": 101273.88680518385,
+ "benchmark_nav": 101637.6316663437,
  "decisions": 19,
  "decisions_changed_since_recorded": [
-  {
-   "decision_date": "2026-10-15",
-   "recomputed_only": [
-    "IP"
-   ],
-   "stored_only": [
-    "CSCO"
-   ]
-  },
-  {
-   "decision_date": "2026-10-19",
-   "recomputed_only": [
-    "IP"
-   ],
-   "stored_only": [
-    "CEG"
-   ]
-  },
   {
    "decision_date": "2026-10-21",
    "recomputed_only": [
     "CIEN",
-    "IP"
+    "T"
    ],
    "stored_only": [
     "ADM",
@@ -33,19 +15,10 @@
    ]
   },
   {
-   "decision_date": "2026-10-23",
-   "recomputed_only": [
-    "IP"
-   ],
-   "stored_only": [
-    "TPR"
-   ]
-  },
-  {
    "decision_date": "2026-10-27",
    "recomputed_only": [
     "FDXF",
-    "IP"
+    "GOOG"
    ],
    "stored_only": [
     "BG",
@@ -53,55 +26,19 @@
    ]
   },
   {
-   "decision_date": "2026-10-29",
-   "recomputed_only": [
-    "IP"
-   ],
-   "stored_only": [
-    "ADP"
-   ]
-  },
-  {
-   "decision_date": "2026-11-02",
-   "recomputed_only": [
-    "IP"
-   ],
-   "stored_only": [
-    "COHR"
-   ]
-  },
-  {
    "decision_date": "2026-11-04",
    "recomputed_only": [
-    "IP"
+    "DVN"
    ],
    "stored_only": [
     "LRCX"
    ]
   },
   {
-   "decision_date": "2026-11-06",
-   "recomputed_only": [
-    "IP"
-   ],
-   "stored_only": [
-    "GLW"
-   ]
-  },
-  {
-   "decision_date": "2026-11-10",
-   "recomputed_only": [
-    "IP"
-   ],
-   "stored_only": [
-    "GEV"
-   ]
-  },
-  {
    "decision_date": "2026-11-12",
    "recomputed_only": [
     "DXCM",
-    "IP"
+    "MAA"
    ],
    "stored_only": [
     "AMCR",
@@ -111,7 +48,7 @@
   {
    "decision_date": "2026-11-16",
    "recomputed_only": [
-    "IP"
+    "XYZ"
    ],
    "stored_only": [
     "AMCR"
@@ -120,8 +57,8 @@
   {
    "decision_date": "2026-11-18",
    "recomputed_only": [
-    "IP",
-    "KLAC"
+    "KLAC",
+    "QCOM"
    ],
    "stored_only": [
     "MCHP",
@@ -129,54 +66,25 @@
    ]
   },
   {
-   "decision_date": "2026-11-20",
-   "recomputed_only": [
-    "IP"
-   ],
-   "stored_only": [
-    "KLAC"
-   ]
-  },
-  {
    "decision_date": "2026-11-24",
    "recomputed_only": [
-    "ACN",
-    "IP"
+    "ACN"
    ],
    "stored_only": [
-    "ELV",
-    "MPC"
+    "ELV"
    ]
   },
   {
    "decision_date": "2026-12-01",
    "recomputed_only": [
-    "IP"
+    "ZTS"
    ],
    "stored_only": [
     "KIM"
    ]
-  },
-  {
-   "decision_date": "2026-12-03",
-   "recomputed_only": [
-    "IP"
-   ],
-   "stored_only": [
-    "SYK"
-   ]
-  },
-  {
-   "decision_date": "2026-12-07",
-   "recomputed_only": [
-    "IP"
-   ],
-   "stored_only": [
-    "HBAN"
-   ]
   }
  ],
- "excess_return": 0.06378329034442354,
+ "excess_return": 0.05997617974073721,
  "first_decision": "2026-10-15",
  "holdings": [
   "ACGL",

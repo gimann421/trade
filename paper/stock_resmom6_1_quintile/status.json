@@ -1,9 +1,9 @@
 {
  "asof": "2026-12-07",
- "benchmark_nav": 99202.16499379455,
+ "benchmark_nav": 99561.12658592482,
  "decisions": 2,
  "decisions_changed_since_recorded": [],
- "excess_return": -0.025448496121636244,
+ "excess_return": -0.02896218235080139,
  "first_decision": "2026-10-30",
  "holdings": [
   "CRL",
@@ -108,7 +108,9 @@
   "INTC"
  ],
  "last_decision": "2026-11-30",
- "members_without_bars": [],
+ "members_without_bars": [
+  "IP"
+ ],
  "membership_last_row": "2026-08-18",
  "nav": 96677.61908269205,
  "rule": "stock_resmom6_1_quintile",
