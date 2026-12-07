@@ -184,9 +184,12 @@ def run_accruals_rule(cfg: dict, session: pd.Timestamp, membership: pd.Series, f
         targets.loc[date] = 0.0
         bench.loc[date] = 0.0
         if rec["picks"]:
-            targets.loc[date, rec["picks"]] = 1.0 / len(rec["picks"])
+            # a symbol dropped for bad prices (see drop_bad_price_symbols) has no column: its weight stays in cash
+            held = [t for t in rec["picks"] if t in targets.columns]
+            targets.loc[date, held] = 1.0 / len(rec["picks"])
         if rec["scored"]:
-            bench.loc[date, rec["scored"]] = 1.0 / len(rec["scored"])
+            held = [t for t in rec["scored"] if t in bench.columns]
+            bench.loc[date, held] = 1.0 / len(rec["scored"])
     first = decisions[0]
     close_ff = closes.ffill().loc[first:]
     initial = float(cfg.get("initial_cash", 100_000))
