@@ -1,48 +1,79 @@
 {
- "asof": "2026-12-04",
- "benchmark_nav": 103040.84974907433,
+ "asof": "2026-12-07",
+ "benchmark_nav": 101622.28262242141,
  "decisions": 12,
  "decisions_changed_since_recorded": [
   {
+   "decision_date": "2026-10-16",
+   "recomputed_only": [
+    "IP"
+   ],
+   "stored_only": [
+    "CVNA"
+   ]
+  },
+  {
    "decision_date": "2026-10-21",
    "recomputed_only": [
-    "HWM"
+    "IP"
    ],
    "stored_only": [
     "GPC"
    ]
   },
   {
+   "decision_date": "2026-10-26",
+   "recomputed_only": [
+    "IP"
+   ],
+   "stored_only": [
+    "GOOG"
+   ]
+  },
+  {
    "decision_date": "2026-10-29",
    "recomputed_only": [
-    "FOX"
+    "IP"
    ],
    "stored_only": [
     "STZ"
    ]
   },
   {
-   "decision_date": "2026-11-06",
+   "decision_date": "2026-11-03",
    "recomputed_only": [
-    "HPQ"
+    "IP"
    ],
    "stored_only": [
-    "AMAT"
+    "BKR"
+   ]
+  },
+  {
+   "decision_date": "2026-11-06",
+   "recomputed_only": [
+    "HPQ",
+    "IP"
+   ],
+   "stored_only": [
+    "AMAT",
+    "FANG"
    ]
   },
   {
    "decision_date": "2026-11-11",
    "recomputed_only": [
+    "IP",
     "IRM"
    ],
    "stored_only": [
-    "FANG"
+    "FANG",
+    "TJX"
    ]
   },
   {
    "decision_date": "2026-11-16",
    "recomputed_only": [
-    "CVNA"
+    "IP"
    ],
    "stored_only": [
     "CMI"
@@ -51,17 +82,26 @@
   {
    "decision_date": "2026-11-19",
    "recomputed_only": [
-    "AMAT"
+    "IP"
    ],
    "stored_only": [
     "MCHP"
    ]
   },
   {
+   "decision_date": "2026-11-24",
+   "recomputed_only": [
+    "IP"
+   ],
+   "stored_only": [
+    "CNC"
+   ]
+  },
+  {
    "decision_date": "2026-11-30",
    "recomputed_only": [
     "AMT",
-    "MSFT"
+    "IP"
    ],
    "stored_only": [
     "CTVA",
@@ -71,14 +111,14 @@
   {
    "decision_date": "2026-12-03",
    "recomputed_only": [
-    "BF.B"
+    "IP"
    ],
    "stored_only": [
     "SYK"
    ]
   }
  ],
- "excess_return": 0.04288934022518509,
+ "excess_return": 0.050236942149884944,
  "first_decision": "2026-10-16",
  "holdings": [
   "ACGL",
@@ -134,10 +174,10 @@
  ],
  "kind": "snapshot",
  "last_decision": "2026-12-03",
- "nav": 107460.20381105455,
+ "nav": 106727.47535566325,
  "rule": "stock_rev5_h3_band40_vixscale",
  "start": "2026-10-16",
  "state": "running",
  "strategy_rule": "rev5_h3_band40_vixscale_s",
- "total_return": 0.07460203811054544
+ "total_return": 0.06727475355663248
 }
