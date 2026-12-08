@@ -1,9 +1,9 @@
 {
- "asof": "2026-12-07",
- "benchmark_nav": 99864.36347609869,
+ "asof": "2026-12-08",
+ "benchmark_nav": 99698.24395516155,
  "caveat": "Unconfirmed lead: the mirror of a pre-registered rule, found after the results were seen (in-sample placebo 0.91, below the 0.95 bar; OOS +6.1%). Universe is current S&P 500 members that report debt proceeds or repayments (survivorship). 263 hypotheses tested.",
  "decisions": 1,
- "excess_return": 0.0050733773953774985,
+ "excess_return": 0.005287156584672603,
  "first_decision": "2026-11-30",
  "holdings": [
   "ADSK",
@@ -62,11 +62,11 @@
  ],
  "last_decision": "2026-11-30",
  "membership_last_row": "2026-08-18",
- "nav": 100371.0130803621,
+ "nav": 100225.36418216939,
  "rule": "stock_debtissuance_quintile",
  "scored": 264,
  "start": "2026-11-01",
  "state": "running",
  "strategy_rule": "debtissuance_quintile",
- "total_return": 0.0037101308036209257
+ "total_return": 0.0022536418216938525
 }

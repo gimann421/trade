@@ -1,6 +1,6 @@
 {
- "asof": "2026-12-07",
- "benchmark_nav": 101637.6316663437,
+ "asof": "2026-12-08",
+ "benchmark_nav": 101680.58467155826,
  "decisions": 19,
  "decisions_changed_since_recorded": [
   {
@@ -84,7 +84,7 @@
    ]
   }
  ],
- "excess_return": 0.05997617974073721,
+ "excess_return": 0.05967267011218458,
  "first_decision": "2026-10-15",
  "holdings": [
   "ACGL",
@@ -140,10 +140,10 @@
  ],
  "kind": "snapshot",
  "last_decision": "2026-12-07",
- "nav": 107733.46853158718,
+ "nav": 107748.13665747822,
  "rule": "stock_rev5_h2_band",
  "start": "2026-10-15",
  "state": "running",
  "strategy_rule": "rev5_h2_band_s",
- "total_return": 0.07733468531587184
+ "total_return": 0.07748136657478222
 }
