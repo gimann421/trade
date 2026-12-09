@@ -1,6 +1,6 @@
 {
- "asof": "2026-12-08",
- "benchmark_nav": 102030.88698541858,
+ "asof": "2026-12-09",
+ "benchmark_nav": 102360.99850608627,
  "decisions": 13,
  "decisions_changed_since_recorded": [
   {
@@ -10,15 +10,6 @@
    ],
    "stored_only": [
     "STZ"
-   ]
-  },
-  {
-   "decision_date": "2026-11-06",
-   "recomputed_only": [
-    "HPQ"
-   ],
-   "stored_only": [
-    "FANG"
    ]
   },
   {
@@ -60,7 +51,7 @@
    ]
   }
  ],
- "excess_return": 0.04265756668886622,
+ "excess_return": 0.05920013343655417,
  "first_decision": "2026-10-16",
  "holdings": [
   "ADI",
@@ -116,10 +107,10 @@
  ],
  "kind": "snapshot",
  "last_decision": "2026-12-08",
- "nav": 106383.27635132325,
+ "nav": 108420.7832763455,
  "rule": "stock_rev5_h3_band40",
  "start": "2026-10-16",
  "state": "running",
  "strategy_rule": "rev5_h3_band40_s",
- "total_return": 0.06383276351323253
+ "total_return": 0.084207832763455
 }

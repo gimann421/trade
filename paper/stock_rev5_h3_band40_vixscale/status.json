@@ -1,6 +1,6 @@
 {
- "asof": "2026-12-08",
- "benchmark_nav": 102030.88698541858,
+ "asof": "2026-12-09",
+ "benchmark_nav": 102360.99850608627,
  "decisions": 13,
  "decisions_changed_since_recorded": [
   {
@@ -24,12 +24,10 @@
   {
    "decision_date": "2026-11-06",
    "recomputed_only": [
-    "HPQ",
     "LII"
    ],
    "stored_only": [
-    "AMAT",
-    "FANG"
+    "AMAT"
    ]
   },
   {
@@ -82,7 +80,7 @@
    ]
   }
  ],
- "excess_return": 0.045350770917166994,
+ "excess_return": 0.05843760937909637,
  "first_decision": "2026-10-16",
  "holdings": [
   "ADI",
@@ -138,10 +136,10 @@
  ],
  "kind": "snapshot",
  "last_decision": "2026-12-08",
- "nav": 106658.06636756964,
+ "nav": 108342.73055243921,
  "rule": "stock_rev5_h3_band40_vixscale",
  "start": "2026-10-16",
  "state": "running",
  "strategy_rule": "rev5_h3_band40_vixscale_s",
- "total_return": 0.06658066367569648
+ "total_return": 0.08342730552439215
 }
