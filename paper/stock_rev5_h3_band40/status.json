@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-09",
- "benchmark_nav": 102360.99850608627,
+ "benchmark_nav": 102360.99850608628,
  "decisions": 13,
  "decisions_changed_since_recorded": [
   {
@@ -51,7 +51,7 @@
    ]
   }
  ],
- "excess_return": 0.05920013343655417,
+ "excess_return": 0.05920013343655395,
  "first_decision": "2026-10-16",
  "holdings": [
   "ADI",
