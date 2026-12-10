@@ -1,6 +1,6 @@
 {
- "asof": "2026-12-09",
- "benchmark_nav": 102009.56487571198,
+ "asof": "2026-12-10",
+ "benchmark_nav": 99127.82917384496,
  "decisions": 20,
  "decisions_changed_since_recorded": [
   {
@@ -93,7 +93,7 @@
    ]
   }
  ],
- "excess_return": 0.06465593800167313,
+ "excess_return": 0.04885510080952837,
  "first_decision": "2026-10-15",
  "holdings": [
   "ADBE",
@@ -149,10 +149,10 @@
  ],
  "kind": "snapshot",
  "last_decision": "2026-12-09",
- "nav": 108605.08897789365,
+ "nav": 103970.72926116287,
  "rule": "stock_rev5_h2_band",
  "start": "2026-10-15",
  "state": "running",
  "strategy_rule": "rev5_h2_band_s",
- "total_return": 0.08605088977893649
+ "total_return": 0.03970729261162864
 }
