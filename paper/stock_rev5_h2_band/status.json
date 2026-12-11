@@ -1,7 +1,7 @@
 {
- "asof": "2026-12-10",
- "benchmark_nav": 99127.82917384496,
- "decisions": 20,
+ "asof": "2026-12-11",
+ "benchmark_nav": 98974.52610942915,
+ "decisions": 21,
  "decisions_changed_since_recorded": [
   {
    "decision_date": "2026-10-15",
@@ -32,6 +32,24 @@
    "stored_only": [
     "BG",
     "HUBB"
+   ]
+  },
+  {
+   "decision_date": "2026-10-29",
+   "recomputed_only": [
+    "PAYX"
+   ],
+   "stored_only": [
+    "ADP"
+   ]
+  },
+  {
+   "decision_date": "2026-11-02",
+   "recomputed_only": [
+    "QCOM"
+   ],
+   "stored_only": [
+    "ADP"
    ]
   },
   {
@@ -93,33 +111,34 @@
    ]
   }
  ],
- "excess_return": 0.04885510080952837,
+ "excess_return": 0.05668512533380299,
  "first_decision": "2026-10-15",
  "holdings": [
-  "ADBE",
-  "ALGN",
-  "AMAT",
   "APA",
-  "ARE",
-  "AVGO",
   "BA",
   "BLDR",
+  "CARR",
+  "CAT",
   "CEG",
+  "CF",
   "CFG",
   "CIEN",
-  "COHR",
+  "CRL",
   "CRM",
+  "CRWD",
+  "DDOG",
   "DECK",
-  "DXCM",
+  "DELL",
+  "DOW",
   "FDXF",
   "FICO",
   "FIS",
   "FISV",
   "FIX",
-  "FLEX",
   "GEV",
-  "GIS",
   "GLW",
+  "GNRC",
+  "HAL",
   "HBAN",
   "HRL",
   "INTC",
@@ -127,32 +146,31 @@
   "JKHY",
   "LUV",
   "LYB",
-  "MSFT",
+  "MET",
   "NOW",
   "NTRS",
   "NVDA",
-  "ON",
-  "ORCL",
   "OTIS",
+  "PFG",
+  "PRU",
+  "PWR",
   "Q",
-  "QCOM",
   "ROST",
   "SMCI",
+  "SNDK",
+  "STLD",
   "STX",
-  "SYK",
-  "TER",
   "TSCO",
   "TSLA",
   "UBER",
-  "VRT",
-  "WDC"
+  "VRT"
  ],
  "kind": "snapshot",
- "last_decision": "2026-12-09",
- "nav": 103970.72926116287,
+ "last_decision": "2026-12-11",
+ "nav": 104584.90952679589,
  "rule": "stock_rev5_h2_band",
  "start": "2026-10-15",
  "state": "running",
  "strategy_rule": "rev5_h2_band_s",
- "total_return": 0.03970729261162864
+ "total_return": 0.045849095267958884
 }
