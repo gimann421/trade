@@ -1,6 +1,6 @@
 {
- "asof": "2026-12-11",
- "benchmark_nav": 98974.52610942915,
+ "asof": "2026-12-14",
+ "benchmark_nav": 98152.17206871363,
  "decisions": 21,
  "decisions_changed_since_recorded": [
   {
@@ -109,9 +109,18 @@
    "stored_only": [
     "KIM"
    ]
+  },
+  {
+   "decision_date": "2026-12-03",
+   "recomputed_only": [
+    "PHM"
+   ],
+   "stored_only": [
+    "FIS"
+   ]
   }
  ],
- "excess_return": 0.05668512533380299,
+ "excess_return": 0.06298137857379582,
  "first_decision": "2026-10-15",
  "holdings": [
   "APA",
@@ -167,10 +176,10 @@
  ],
  "kind": "snapshot",
  "last_decision": "2026-12-11",
- "nav": 104584.90952679589,
+ "nav": 104333.93117561363,
  "rule": "stock_rev5_h2_band",
  "start": "2026-10-15",
  "state": "running",
  "strategy_rule": "rev5_h2_band_s",
- "total_return": 0.045849095267958884
+ "total_return": 0.043339311756136256
 }

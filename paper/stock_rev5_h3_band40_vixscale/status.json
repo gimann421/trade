@@ -1,6 +1,6 @@
 {
- "asof": "2026-12-11",
- "benchmark_nav": 99315.54213646139,
+ "asof": "2026-12-14",
+ "benchmark_nav": 98490.35900335577,
  "decisions": 14,
  "decisions_changed_since_recorded": [
   {
@@ -63,13 +63,15 @@
    "decision_date": "2026-11-30",
    "recomputed_only": [
     "AMT",
+    "EIX",
     "MSFT",
     "VRTX"
    ],
    "stored_only": [
     "BKNG",
     "CTVA",
-    "KHC"
+    "KHC",
+    "WRB"
    ]
   },
   {
@@ -84,7 +86,7 @@
    ]
   }
  ],
- "excess_return": 0.06156417460551422,
+ "excess_return": 0.0648793552393756,
  "first_decision": "2026-10-16",
  "holdings": [
   "ADSK",
@@ -140,10 +142,10 @@
  ],
  "kind": "snapshot",
  "last_decision": "2026-12-11",
- "nav": 105429.8215135918,
+ "nav": 104880.34999278812,
  "rule": "stock_rev5_h3_band40_vixscale",
  "start": "2026-10-16",
  "state": "running",
  "strategy_rule": "rev5_h3_band40_vixscale_s",
- "total_return": 0.05429821513591793
+ "total_return": 0.048803499927881244
 }
