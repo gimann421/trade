@@ -1,7 +1,7 @@
 {
- "asof": "2026-12-14",
- "benchmark_nav": 98152.17206871363,
- "decisions": 21,
+ "asof": "2026-12-15",
+ "benchmark_nav": 96807.41207075091,
+ "decisions": 22,
  "decisions_changed_since_recorded": [
   {
    "decision_date": "2026-10-15",
@@ -21,6 +21,15 @@
    "stored_only": [
     "ADM",
     "VLO"
+   ]
+  },
+  {
+   "decision_date": "2026-10-23",
+   "recomputed_only": [
+    "MU"
+   ],
+   "stored_only": [
+    "TPR"
    ]
   },
   {
@@ -50,15 +59,6 @@
    ],
    "stored_only": [
     "ADP"
-   ]
-  },
-  {
-   "decision_date": "2026-11-04",
-   "recomputed_only": [
-    "DVN"
-   ],
-   "stored_only": [
-    "LRCX"
    ]
   },
   {
@@ -113,73 +113,73 @@
   {
    "decision_date": "2026-12-03",
    "recomputed_only": [
-    "PHM"
+    "ORLY"
    ],
    "stored_only": [
     "FIS"
    ]
   }
  ],
- "excess_return": 0.06298137857379582,
+ "excess_return": 0.0647891271990646,
  "first_decision": "2026-10-15",
  "holdings": [
+  "ACN",
+  "ADBE",
+  "AFL",
   "APA",
+  "APO",
   "BA",
+  "BEN",
+  "BKR",
   "BLDR",
+  "BMY",
   "CARR",
-  "CAT",
-  "CEG",
   "CF",
   "CFG",
-  "CIEN",
-  "CRL",
+  "COP",
   "CRM",
   "CRWD",
-  "DDOG",
-  "DECK",
+  "CSGP",
+  "CVX",
   "DELL",
   "DOW",
-  "FDXF",
-  "FICO",
-  "FIS",
+  "FANG",
+  "FDS",
   "FISV",
-  "FIX",
-  "GEV",
   "GLW",
-  "GNRC",
   "HAL",
   "HBAN",
-  "HRL",
-  "INTC",
-  "JBL",
+  "HPQ",
+  "IT",
   "JKHY",
-  "LUV",
+  "KEY",
   "LYB",
   "MET",
+  "MRNA",
+  "MSFT",
   "NOW",
   "NTRS",
   "NVDA",
-  "OTIS",
+  "OXY",
   "PFG",
   "PRU",
-  "PWR",
-  "Q",
-  "ROST",
-  "SMCI",
+  "RF",
+  "SLB",
   "SNDK",
   "STLD",
-  "STX",
-  "TSCO",
-  "TSLA",
+  "SWK",
+  "SYF",
+  "TFC",
+  "TTWO",
   "UBER",
-  "VRT"
+  "XOM"
  ],
  "kind": "snapshot",
- "last_decision": "2026-12-11",
- "nav": 104333.93117561363,
+ "last_decision": "2026-12-15",
+ "nav": 103079.47980521506,
  "rule": "stock_rev5_h2_band",
  "start": "2026-10-15",
  "state": "running",
  "strategy_rule": "rev5_h2_band_s",
- "total_return": 0.043339311756136256
+ "total_return": 0.030794798052150574
 }
