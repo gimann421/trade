@@ -1,6 +1,6 @@
 {
- "asof": "2026-12-15",
- "benchmark_nav": 96807.41207075091,
+ "asof": "2026-12-16",
+ "benchmark_nav": 97644.51362165959,
  "decisions": 22,
  "decisions_changed_since_recorded": [
   {
@@ -64,11 +64,13 @@
   {
    "decision_date": "2026-11-12",
    "recomputed_only": [
+    "ALB",
     "DXCM",
     "MAA"
    ],
    "stored_only": [
     "AMCR",
+    "CPT",
     "NKE"
    ]
   },
@@ -118,9 +120,18 @@
    "stored_only": [
     "FIS"
    ]
+  },
+  {
+   "decision_date": "2026-12-07",
+   "recomputed_only": [
+    "DHI"
+   ],
+   "stored_only": [
+    "HBAN"
+   ]
   }
  ],
- "excess_return": 0.0647891271990646,
+ "excess_return": 0.06595032621943453,
  "first_decision": "2026-10-15",
  "holdings": [
   "ACN",
@@ -176,10 +187,10 @@
  ],
  "kind": "snapshot",
  "last_decision": "2026-12-15",
- "nav": 103079.47980521506,
+ "nav": 104084.20114854605,
  "rule": "stock_rev5_h2_band",
  "start": "2026-10-15",
  "state": "running",
  "strategy_rule": "rev5_h2_band_s",
- "total_return": 0.030794798052150574
+ "total_return": 0.04084201148546063
 }

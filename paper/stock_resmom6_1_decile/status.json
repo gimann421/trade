@@ -1,6 +1,6 @@
 {
- "asof": "2026-12-15",
- "benchmark_nav": 94802.40643217108,
+ "asof": "2026-12-16",
+ "benchmark_nav": 95625.47162678675,
  "decisions": 2,
  "decisions_changed_since_recorded": [
   {
@@ -13,7 +13,7 @@
    ]
   }
  ],
- "excess_return": -0.047465166721894714,
+ "excess_return": -0.03011010129483871,
  "first_decision": "2026-10-30",
  "holdings": [
   "CRL",
@@ -72,9 +72,9 @@
   "IP"
  ],
  "membership_last_row": "2026-08-18",
- "nav": 90302.59440523126,
+ "nav": 92746.17898973747,
  "rule": "stock_resmom6_1_decile",
  "start": "2026-10-30",
  "state": "running",
- "total_return": -0.09697405594768749
+ "total_return": -0.07253821010262529
 }

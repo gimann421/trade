@@ -1,8 +1,8 @@
 {
- "asof": "2026-12-15",
- "benchmark_nav": 94759.39129606908,
+ "asof": "2026-12-16",
+ "benchmark_nav": 95602.27789901498,
  "decisions": 2,
- "excess_return": 0.006958897139813125,
+ "excess_return": 0.004670008438774298,
  "first_decision": "2026-10-30",
  "holdings": [
   "ABBV",
@@ -97,11 +97,11 @@
  ],
  "last_decision": "2026-11-30",
  "membership_last_row": "2026-08-18",
- "nav": 95418.81215312972,
+ "nav": 96048.74134356943,
  "rule": "stock_lowaccruals_quintile",
  "scored": 444,
  "start": "2026-10-30",
  "state": "running",
  "strategy_rule": "lowaccruals_quintile",
- "total_return": -0.04581187846870283
+ "total_return": -0.039512586564305674
 }
