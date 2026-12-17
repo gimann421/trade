@@ -1,6 +1,6 @@
 {
- "asof": "2026-12-16",
- "benchmark_nav": 97980.90156196972,
+ "asof": "2026-12-17",
+ "benchmark_nav": 99807.40005277422,
  "decisions": 15,
  "decisions_changed_since_recorded": [
   {
@@ -95,9 +95,18 @@
    "stored_only": [
     "QCOM"
    ]
+  },
+  {
+   "decision_date": "2026-12-11",
+   "recomputed_only": [
+    "ALGN"
+   ],
+   "stored_only": [
+    "CAT"
+   ]
   }
  ],
- "excess_return": 0.09287522171144813,
+ "excess_return": 0.10001967052287863,
  "first_decision": "2026-10-16",
  "holdings": [
   "ACN",
@@ -153,10 +162,10 @@
  ],
  "kind": "snapshot",
  "last_decision": "2026-12-16",
- "nav": 107080.89951802524,
+ "nav": 109790.10332179783,
  "rule": "stock_rev5_h3_band40_vixscale",
  "start": "2026-10-16",
  "state": "running",
  "strategy_rule": "rev5_h3_band40_vixscale_s",
- "total_return": 0.07080899518025241
+ "total_return": 0.09790103321797816
 }

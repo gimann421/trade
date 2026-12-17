@@ -1,6 +1,6 @@
 {
- "asof": "2026-12-16",
- "benchmark_nav": 97980.90156196972,
+ "asof": "2026-12-17",
+ "benchmark_nav": 99807.40005277422,
  "decisions": 15,
  "decisions_changed_since_recorded": [
   {
@@ -26,7 +26,7 @@
   {
    "decision_date": "2026-11-16",
    "recomputed_only": [
-    "ARES"
+    "F"
    ],
    "stored_only": [
     "CMI"
@@ -70,7 +70,7 @@
    ]
   }
  ],
- "excess_return": 0.09504206865863551,
+ "excess_return": 0.10213249862486617,
  "first_decision": "2026-10-16",
  "holdings": [
   "ACN",
@@ -126,10 +126,10 @@
  ],
  "kind": "snapshot",
  "last_decision": "2026-12-16",
- "nav": 107293.20913545745,
+ "nav": 110000.97920141566,
  "rule": "stock_rev5_h3_band40",
  "start": "2026-10-16",
  "state": "running",
  "strategy_rule": "rev5_h3_band40_s",
- "total_return": 0.07293209135457457
+ "total_return": 0.1000097920141565
 }
