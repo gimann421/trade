@@ -1,6 +1,6 @@
 {
- "asof": "2026-12-17",
- "benchmark_nav": 99464.75777522658,
+ "asof": "2026-12-18",
+ "benchmark_nav": 100534.27166454314,
  "decisions": 23,
  "decisions_changed_since_recorded": [
   {
@@ -36,11 +36,13 @@
    "decision_date": "2026-10-27",
    "recomputed_only": [
     "FDXF",
-    "GOOG"
+    "GOOG",
+    "GOOGL"
    ],
    "stored_only": [
     "BG",
-    "HUBB"
+    "HUBB",
+    "PCAR"
    ]
   },
   {
@@ -55,18 +57,20 @@
   {
    "decision_date": "2026-11-02",
    "recomputed_only": [
-    "QCOM"
+    "QCOM",
+    "TT"
    ],
    "stored_only": [
-    "ADP"
+    "ADP",
+    "PCAR"
    ]
   },
   {
    "decision_date": "2026-11-12",
    "recomputed_only": [
-    "ALB",
     "DXCM",
-    "MAA"
+    "MAA",
+    "MRNA"
    ],
    "stored_only": [
     "AMCR",
@@ -131,9 +135,20 @@
    "stored_only": [
     "HBAN"
    ]
+  },
+  {
+   "decision_date": "2026-12-17",
+   "recomputed_only": [
+    "NVR",
+    "RCL"
+   ],
+   "stored_only": [
+    "HBAN",
+    "OMC"
+   ]
   }
  ],
- "excess_return": 0.07295274407980146,
+ "excess_return": 0.07459050702396053,
  "first_decision": "2026-10-15",
  "holdings": [
   "ACN",
@@ -189,10 +204,10 @@
  ],
  "kind": "snapshot",
  "last_decision": "2026-12-17",
- "nav": 106720.98479416213,
+ "nav": 108033.173961286,
  "rule": "stock_rev5_h2_band",
  "start": "2026-10-15",
  "state": "running",
  "strategy_rule": "rev5_h2_band_s",
- "total_return": 0.06720984794162121
+ "total_return": 0.08033173961286
 }

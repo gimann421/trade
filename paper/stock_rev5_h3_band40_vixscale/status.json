@@ -1,6 +1,6 @@
 {
- "asof": "2026-12-17",
- "benchmark_nav": 99807.40005277422,
+ "asof": "2026-12-18",
+ "benchmark_nav": 100880.61584144224,
  "decisions": 15,
  "decisions_changed_since_recorded": [
   {
@@ -15,10 +15,21 @@
   {
    "decision_date": "2026-10-29",
    "recomputed_only": [
+    "COIN",
     "FOX"
    ],
    "stored_only": [
+    "PCAR",
     "STZ"
+   ]
+  },
+  {
+   "decision_date": "2026-11-03",
+   "recomputed_only": [
+    "NFLX"
+   ],
+   "stored_only": [
+    "BKR"
    ]
   },
   {
@@ -33,11 +44,13 @@
   {
    "decision_date": "2026-11-11",
    "recomputed_only": [
+    "ABT",
     "DVA",
     "FTNT"
    ],
    "stored_only": [
     "FANG",
+    "IFF",
     "SRE"
    ]
   },
@@ -104,9 +117,18 @@
    "stored_only": [
     "CAT"
    ]
+  },
+  {
+   "decision_date": "2026-12-16",
+   "recomputed_only": [
+    "NEM"
+   ],
+   "stored_only": [
+    "OMC"
+   ]
   }
  ],
- "excess_return": 0.10001967052287863,
+ "excess_return": 0.09861432212993204,
  "first_decision": "2026-10-16",
  "holdings": [
   "ACN",
@@ -162,10 +184,10 @@
  ],
  "kind": "snapshot",
  "last_decision": "2026-12-16",
- "nav": 109790.10332179783,
+ "nav": 110828.88938869615,
  "rule": "stock_rev5_h3_band40_vixscale",
  "start": "2026-10-16",
  "state": "running",
  "strategy_rule": "rev5_h3_band40_vixscale_s",
- "total_return": 0.09790103321797816
+ "total_return": 0.1082888938869615
 }
