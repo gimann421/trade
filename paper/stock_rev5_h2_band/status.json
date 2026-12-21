@@ -1,15 +1,26 @@
 {
- "asof": "2026-12-18",
- "benchmark_nav": 100534.27166454314,
- "decisions": 23,
+ "asof": "2026-12-21",
+ "benchmark_nav": 100908.19257214917,
+ "decisions": 24,
  "decisions_changed_since_recorded": [
   {
    "decision_date": "2026-10-15",
    "recomputed_only": [
+    "JBL",
     "STT"
    ],
    "stored_only": [
+    "CTVA",
     "HPQ"
+   ]
+  },
+  {
+   "decision_date": "2026-10-19",
+   "recomputed_only": [
+    "DDOG"
+   ],
+   "stored_only": [
+    "CTVA"
    ]
   },
   {
@@ -20,7 +31,7 @@
    ],
    "stored_only": [
     "ADM",
-    "VLO"
+    "CTVA"
    ]
   },
   {
@@ -29,7 +40,7 @@
     "MU"
    ],
    "stored_only": [
-    "TPR"
+    "CTVA"
    ]
   },
   {
@@ -41,17 +52,19 @@
    ],
    "stored_only": [
     "BG",
-    "HUBB",
+    "CTVA",
     "PCAR"
    ]
   },
   {
    "decision_date": "2026-10-29",
    "recomputed_only": [
+    "INTU",
     "PAYX"
    ],
    "stored_only": [
-    "ADP"
+    "ADP",
+    "CTVA"
    ]
   },
   {
@@ -68,54 +81,80 @@
   {
    "decision_date": "2026-11-12",
    "recomputed_only": [
+    "ADSK",
     "DXCM",
     "MAA",
-    "MRNA"
+    "MRNA",
+    "PAYX"
    ],
    "stored_only": [
     "AMCR",
-    "CPT",
-    "NKE"
+    "BLDR",
+    "CTVA",
+    "NKE",
+    "TAP"
    ]
   },
   {
    "decision_date": "2026-11-16",
    "recomputed_only": [
+    "APH",
     "INTC",
     "XYZ"
    ],
    "stored_only": [
     "AMCR",
-    "ARES"
+    "ARES",
+    "BLDR",
+    "CTVA"
    ]
   },
   {
    "decision_date": "2026-11-18",
    "recomputed_only": [
+    "GDDY",
     "KLAC",
+    "PLTR",
     "QCOM"
    ],
    "stored_only": [
+    "BLDR",
+    "CTVA",
     "MCHP",
     "NKE"
    ]
   },
   {
-   "decision_date": "2026-11-24",
+   "decision_date": "2026-11-20",
    "recomputed_only": [
-    "ACN"
+    "ON",
+    "SWKS"
    ],
    "stored_only": [
+    "BLDR",
+    "CTVA"
+   ]
+  },
+  {
+   "decision_date": "2026-11-24",
+   "recomputed_only": [
+    "ACN",
+    "ON"
+   ],
+   "stored_only": [
+    "CTVA",
     "ELV"
    ]
   },
   {
    "decision_date": "2026-12-01",
    "recomputed_only": [
+    "TSN",
     "ZTS"
    ],
    "stored_only": [
-    "KIM"
+    "KIM",
+    "TAP"
    ]
   },
   {
@@ -124,7 +163,8 @@
     "ORLY"
    ],
    "stored_only": [
-    "FIS"
+    "FIS",
+    "TAP"
    ]
   },
   {
@@ -133,7 +173,29 @@
     "DHI"
    ],
    "stored_only": [
+    "BLDR",
     "HBAN"
+   ]
+  },
+  {
+   "decision_date": "2026-12-09",
+   "recomputed_only": [],
+   "stored_only": [
+    "BLDR"
+   ]
+  },
+  {
+   "decision_date": "2026-12-11",
+   "recomputed_only": [],
+   "stored_only": [
+    "BLDR"
+   ]
+  },
+  {
+   "decision_date": "2026-12-15",
+   "recomputed_only": [],
+   "stored_only": [
+    "BLDR"
    ]
   },
   {
@@ -143,71 +205,82 @@
     "RCL"
    ],
    "stored_only": [
+    "BLDR",
     "HBAN",
     "OMC"
    ]
+  },
+  {
+   "decision_date": "2026-12-21",
+   "recomputed_only": [
+    "ZBH"
+   ],
+   "stored_only": [
+    "BLDR",
+    "TAP"
+   ]
   }
  ],
- "excess_return": 0.07459050702396053,
+ "excess_return": 0.085167320681663,
  "first_decision": "2026-10-15",
  "holdings": [
   "ACN",
-  "AFL",
-  "APA",
+  "ADSK",
+  "AMCR",
+  "AOS",
+  "AWK",
   "AZO",
-  "BA",
-  "BEN",
+  "BF.B",
   "BLDR",
-  "BMY",
   "CARR",
-  "CF",
+  "CLX",
   "CMG",
-  "COIN",
-  "COP",
   "CRM",
-  "CSGP",
   "CTSH",
-  "CVX",
   "DHI",
-  "DOW",
-  "DVN",
-  "EOG",
+  "EBAY",
+  "EL",
   "EQT",
   "EXPE",
-  "FANG",
-  "FDS",
   "GILD",
+  "GIS",
   "GPC",
-  "HAL",
-  "HBAN",
+  "HAS",
+  "HD",
+  "HSY",
+  "INCY",
+  "IP",
   "IT",
   "JKHY",
   "KHC",
   "LEN",
-  "LYB",
+  "LLY",
+  "LOW",
+  "LULU",
+  "LVS",
   "MAS",
-  "MET",
+  "MKC",
+  "NKE",
+  "NVR",
   "OMC",
-  "OXY",
+  "ORLY",
   "PFE",
-  "PFG",
   "PHM",
-  "RF",
+  "PKG",
+  "PNR",
   "SJM",
-  "SLB",
-  "STLD",
-  "SWK",
-  "TFC",
-  "TTWO",
-  "UBER",
-  "XOM"
+  "STZ",
+  "TAP",
+  "ULTA",
+  "WY",
+  "YUM"
  ],
  "kind": "snapshot",
- "last_decision": "2026-12-17",
- "nav": 108033.173961286,
+ "last_decision": "2026-12-21",
+ "nav": 109502.2729683484,
  "rule": "stock_rev5_h2_band",
  "start": "2026-10-15",
  "state": "running",
  "strategy_rule": "rev5_h2_band_s",
- "total_return": 0.08033173961286
+ "total_return": 0.09502272968348402
 }

@@ -1,17 +1,49 @@
 {
- "asof": "2026-12-18",
- "benchmark_nav": 98496.50288402848,
+ "asof": "2026-12-21",
+ "benchmark_nav": 98889.21574344827,
  "decisions": 2,
- "decisions_changed_since_recorded": [],
- "excess_return": -0.02096056715888206,
+ "decisions_changed_since_recorded": [
+  {
+   "decision_date": "2026-10-30",
+   "recomputed_only": [
+    "ILMN",
+    "P",
+    "TWLO"
+   ],
+   "stored_only": [
+    "EMR",
+    "WTW",
+    "XOM"
+   ]
+  },
+  {
+   "decision_date": "2026-11-30",
+   "recomputed_only": [
+    "ILMN",
+    "OKTA",
+    "P",
+    "TWLO"
+   ],
+   "stored_only": [
+    "BIIB",
+    "INTC",
+    "MSFT",
+    "TGT"
+   ]
+  }
+ ],
+ "excess_return": -0.02300018351463562,
  "first_decision": "2026-10-30",
  "holdings": [
   "CRL",
   "AES",
   "MPC",
   "MTD",
+  "P",
   "RVTY",
+  "ILMN",
   "PSX",
+  "OKTA",
   "VEEV",
   "VLO",
   "LH",
@@ -56,8 +88,8 @@
   "ANET",
   "IEX",
   "EG",
-  "MCK",
   "JCI",
+  "MCK",
   "AME",
   "REGN",
   "ROP",
@@ -72,6 +104,7 @@
   "DHR",
   "RMD",
   "STT",
+  "TWLO",
   "AIZ",
   "BRK.B",
   "VTRS",
@@ -101,20 +134,14 @@
   "CSX",
   "MRK",
   "PTC",
-  "AMCR",
-  "TGT",
-  "MSFT",
-  "BIIB",
-  "INTC"
+  "AMCR"
  ],
  "last_decision": "2026-11-30",
- "members_without_bars": [
-  "IP"
- ],
- "membership_last_row": "2026-08-18",
- "nav": 96431.96032041278,
+ "members_without_bars": [],
+ "membership_last_row": "2026-12-21",
+ "nav": 96614.74563373056,
  "rule": "stock_resmom6_1_quintile",
  "start": "2026-10-30",
  "state": "running",
- "total_return": -0.035680396795872205
+ "total_return": -0.03385254366269441
 }

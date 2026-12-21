@@ -1,15 +1,17 @@
 {
- "asof": "2026-12-18",
- "benchmark_nav": 100880.61584144224,
- "decisions": 15,
+ "asof": "2026-12-21",
+ "benchmark_nav": 101313.28087797656,
+ "decisions": 16,
  "decisions_changed_since_recorded": [
   {
    "decision_date": "2026-10-29",
    "recomputed_only": [
     "COIN",
-    "ESS"
+    "ESS",
+    "FOXA"
    ],
    "stored_only": [
+    "CTVA",
     "PCAR",
     "STZ"
    ]
@@ -27,13 +29,15 @@
    "decision_date": "2026-11-11",
    "recomputed_only": [
     "ABT",
+    "CBRE",
     "DVA",
     "FTNT"
    ],
    "stored_only": [
+    "BLDR",
     "FANG",
-    "IFF",
-    "SRE"
+    "SRE",
+    "TAP"
    ]
   },
   {
@@ -42,16 +46,29 @@
     "F"
    ],
    "stored_only": [
-    "CMI"
+    "BLDR",
+    "CTVA"
    ]
   },
   {
    "decision_date": "2026-11-19",
    "recomputed_only": [
+    "AMAT",
     "CAT"
    ],
    "stored_only": [
+    "BLDR",
+    "CTVA",
     "MCHP"
+   ]
+  },
+  {
+   "decision_date": "2026-11-24",
+   "recomputed_only": [
+    "CNC"
+   ],
+   "stored_only": [
+    "CTVA"
    ]
   },
   {
@@ -74,12 +91,28 @@
   {
    "decision_date": "2026-12-03",
    "recomputed_only": [
-    "ED",
-    "SYK"
+    "ED"
    ],
    "stored_only": [
     "FIS",
     "HCA"
+   ]
+  },
+  {
+   "decision_date": "2026-12-08",
+   "recomputed_only": [
+    "ADBE"
+   ],
+   "stored_only": [
+    "GNRC",
+    "QCOM"
+   ]
+  },
+  {
+   "decision_date": "2026-12-11",
+   "recomputed_only": [],
+   "stored_only": [
+    "PWR"
    ]
   },
   {
@@ -88,70 +121,81 @@
     "NEM"
    ],
    "stored_only": [
+    "BLDR",
     "OMC"
+   ]
+  },
+  {
+   "decision_date": "2026-12-21",
+   "recomputed_only": [
+    "FISV"
+   ],
+   "stored_only": [
+    "BLDR",
+    "TAP"
    ]
   }
  ],
- "excess_return": 0.10170107391302197,
+ "excess_return": 0.10660219734861154,
  "first_decision": "2026-10-16",
  "holdings": [
   "ACN",
   "ADSK",
-  "AFL",
-  "ALGN",
-  "APA",
-  "APO",
+  "AMCR",
+  "AOS",
+  "AWK",
+  "AZO",
+  "BF.B",
   "BLDR",
-  "BMY",
   "CARR",
-  "CF",
+  "CLX",
   "CMG",
-  "COIN",
   "CRH",
   "CRM",
-  "CSGP",
-  "DELL",
   "DHI",
-  "DOW",
-  "EOG",
+  "EBAY",
+  "EL",
   "EQT",
   "EXPE",
-  "FANG",
-  "FCX",
-  "FISV",
+  "GIS",
   "GPC",
-  "HAL",
-  "HBAN",
-  "HOOD",
+  "HAS",
+  "HD",
   "HRL",
-  "INTC",
+  "HSY",
+  "INCY",
+  "IP",
   "JKHY",
+  "KHC",
   "LEN",
+  "LLY",
+  "LOW",
   "LULU",
-  "LYB",
-  "MET",
-  "MRNA",
-  "NOW",
-  "NVDA",
+  "LVS",
+  "MAS",
+  "MKC",
+  "NKE",
+  "NVR",
   "OMC",
+  "ORLY",
   "OTIS",
-  "OXY",
   "PFE",
-  "PFG",
   "PHM",
-  "PRU",
-  "SLB",
-  "STLD",
+  "PKG",
+  "PNR",
+  "STZ",
+  "TAP",
   "TTWO",
-  "URI",
-  "XOM"
+  "ULTA",
+  "WY",
+  "YUM"
  ],
  "kind": "snapshot",
- "last_decision": "2026-12-16",
- "nav": 111140.28280952392,
+ "last_decision": "2026-12-21",
+ "nav": 112113.49924016593,
  "rule": "stock_rev5_h3_band40",
  "start": "2026-10-16",
  "state": "running",
  "strategy_rule": "rev5_h3_band40_s",
- "total_return": 0.11140282809523927
+ "total_return": 0.12113499240165915
 }
