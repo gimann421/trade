@@ -32,20 +32,51 @@ MANIFEST_PATH = STOCK_DIR / "manifest.json"
 FIRST_MONTH_END, LAST_MONTH_END = "2016-12-31", "2026-12-31"
 
 
-def fetch_membership(url: str = MEMBERS_URL) -> dict:
-    """Download the membership file; returns its sha256, row count and last date."""
+# A second source with the same layout, used when MEMBERS_URL fails. It is kept current but drops many
+# long-gone tickers, so its old rows are never used when a saved file exists (see splice_membership).
+BACKUP_URL = ("https://raw.githubusercontent.com/chinobing/historical_sp500_constituents/main/"
+              "sp_500_historical_components.csv")
+
+
+def splice_membership(saved: bytes, backup: bytes) -> bytes:
+    """The saved file's rows, then the backup's rows dated after the saved file's last row.
+    The backup must agree with the saved file on that last date, or the saved file is returned unchanged."""
+    import io
+    old = pd.read_csv(io.BytesIO(saved), parse_dates=["date"])
+    new = pd.read_csv(io.BytesIO(backup), parse_dates=["date"])
+    last = old["date"].max()
+    as_sets = lambda df, d: frozenset(df[df["date"] <= d].sort_values("date")["tickers"].iloc[-1].split(","))
+    if (new["date"] <= last).sum() == 0 or as_sets(old, last) != as_sets(new, last):
+        return saved
+    out = pd.concat([old, new[new["date"] > last]], ignore_index=True)
+    return out.to_csv(index=False).encode()
+
+
+def fetch_membership(url: str = MEMBERS_URL, backup_url: str = BACKUP_URL) -> dict:
+    """Download the membership file; returns its sha256, row count and last date.
+
+    If the main download fails, rows after the saved file's last date come from the backup source
+    (only when the backup agrees with the saved file on that date); with no saved file the backup is used whole."""
+    def get(u):
+        with urllib.request.urlopen(u, timeout=60) as response:
+            return response.read()
     try:
-        with urllib.request.urlopen(url, timeout=60) as response:
-            body = response.read()
+        body = get(url)
     except OSError as exc:  # URLError and HTTPError (e.g. the upstream file moved) are OSErrors
-        if not MEMBERS_PATH.exists():
-            raise
-        # keep the saved membership file so the daily runs still go ahead; it changes only when S&P changes the index
-        print(f"  NOTE: could not refresh S&P 500 membership ({exc}); using the saved file", file=sys.stderr)
-        body = MEMBERS_PATH.read_bytes()
-    else:
-        MEMBERS_PATH.parent.mkdir(parents=True, exist_ok=True)
-        MEMBERS_PATH.write_bytes(body)
+        print(f"  NOTE: could not refresh S&P 500 membership from the main source ({exc})", file=sys.stderr)
+        saved = MEMBERS_PATH.read_bytes() if MEMBERS_PATH.exists() else None
+        try:
+            backup = get(backup_url)
+            body = splice_membership(saved, backup) if saved else backup
+            url = backup_url
+            print(f"  NOTE: membership updated from the backup source (saved file kept for history)", file=sys.stderr)
+        except OSError as exc2:
+            if saved is None:
+                raise
+            print(f"  NOTE: backup source failed too ({exc2}); using the saved file", file=sys.stderr)
+            body = saved
+    MEMBERS_PATH.parent.mkdir(parents=True, exist_ok=True)
+    MEMBERS_PATH.write_bytes(body)
     table = load_membership(MEMBERS_PATH)
     return {"url": url, "sha256": hashlib.sha256(body).hexdigest(), "rows": len(table),
             "first": str(table.index[0].date()), "last": str(table.index[-1].date())}
