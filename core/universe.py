@@ -46,7 +46,7 @@ def fetch_membership(url: str = MEMBERS_URL) -> dict:
     else:
         MEMBERS_PATH.parent.mkdir(parents=True, exist_ok=True)
         MEMBERS_PATH.write_bytes(body)
-    table = load_membership()
+    table = load_membership(MEMBERS_PATH)
     return {"url": url, "sha256": hashlib.sha256(body).hexdigest(), "rows": len(table),
             "first": str(table.index[0].date()), "last": str(table.index[-1].date())}
 
