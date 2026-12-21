@@ -159,3 +159,16 @@ def test_drop_bad_price_symbols_removes_non_positive_history():
     closes = pd.DataFrame({"IP": [-42.0, -43.0, 32.0], "AAA": [10.0, 11.0, 12.0], "BBB": [5.0, None, 6.0]})
     out = drop_bad_price_symbols(closes)
     assert list(out.columns) == ["AAA", "BBB"]
+
+
+def test_fetch_membership_falls_back_to_the_saved_file(tmp_path, monkeypatch):
+    import urllib.error
+    import core.universe as u
+    saved = tmp_path / "members.csv"
+    saved.write_text("date,tickers\n2026-01-01,\"AAA,BBB\"\n")
+    monkeypatch.setattr(u, "MEMBERS_PATH", saved)
+    def boom(*a, **k):
+        raise urllib.error.HTTPError("x", 404, "Not Found", None, None)
+    monkeypatch.setattr(u.urllib.request, "urlopen", boom)
+    info = u.fetch_membership("http://example.invalid/x.csv")
+    assert info["rows"] == 1 and saved.read_text().startswith("date,tickers")
