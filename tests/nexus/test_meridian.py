@@ -179,3 +179,53 @@ def test_shadow_never_sells_or_funds_from_the_owners_index_funds(store, clock, t
     assert kinds == {"SHADOW"}
     again = r.run_shadow(store, now, snap)                                   # idempotent: same shadow, same day
     assert again["reused"] and len(store.list_accounts(LedgerKind.SHADOW)) == 1
+
+
+def test_learning_loop_reports_insufficient_data_and_never_scores_unknown_outcomes(store, clock):
+    from nexus.agents import learning
+    now = world(store, clock, STRONG)
+    acct = sleeve.ensure_sleeve(store, now)
+    meridian.run_cycle(store, acct, now, list(STRONG))
+    rep = learning.calibration(store, now)
+    assert rep["observations"] == 0 and "insufficient" in rep["status"] and not rep["proposals"]      # outcomes are not yet known
+    assert learning.spearman(list(range(20)), list(range(20))) == pytest.approx(1.0)
+    assert learning.spearman(list(range(20)), list(range(20, 0, -1))) == pytest.approx(-1.0)
+
+
+def test_dashboard_shows_meridian_decisions(store, clock):
+    from nexus.dashboard import render
+    now = world(store, clock, STRONG)
+    acct = sleeve.ensure_sleeve(store, now)
+    meridian.run_cycle(store, acct, now, list(STRONG))
+    html = render(store, [], now)
+    assert "MERIDIAN decisions" in html and "Opportunity leaderboard" in html and "Decision journal" in html
+
+
+def test_full_decision_cycle_decide_execute_hold_and_audit(store, clock):
+    """Observe -> score -> decide -> paper-execute -> fills -> monitor next day -> journal, with accounting and the audit chain intact."""
+    from nexus.accounting import verify_cash_identity
+    for s in STRONG:
+        store.register_instrument(Instrument(iid(s), {"alpaca": s}, AssetClass.EQUITY, "USD", "America/New_York", capability_tier=CapabilityTier.R3))
+    day1, day2 = SESS[-4], SESS[-1]
+    clock.now = datetime.combine(day1, datetime.min.time().replace(hour=22), tzinfo=timezone.utc)
+    ad = FixtureAdapter([b for s, d in STRONG.items() for b in series(s, d)], clock=clock)
+    for s in STRONG:
+        ingest_daily_bars(store, ad, iid(s), SESS[0], day1)
+    t1 = clock.now
+    acct = sleeve.ensure_sleeve(store, t1)
+    d1 = meridian.run_cycle(store, acct, t1, list(STRONG))
+    assert d1["decision_type"] == "BUY / ADD" and state_from_entries(store, acct, t1).cash == Decimal("100000")      # nothing filled yet
+    clock.now = datetime.combine(day2, datetime.min.time().replace(hour=22), tzinfo=timezone.utc)
+    for s in STRONG:
+        ingest_daily_bars(store, ad, iid(s), SESS[0], day2)
+    t2 = clock.now
+    assert sleeve.fill_pending(store, t2) == len(d1["actions"])                                                         # simulated fills at later opens
+    st = state_from_entries(store, acct, t2)
+    assert st.cash < Decimal("100000") and set(st.positions) == {a["instrument_id"] for a in d1["actions"]}
+    d2 = meridian.run_cycle(store, acct, t2, list(STRONG))
+    assert d2["run_id"] != d1["run_id"] and d2["nav"] > 0 and d2["decision_type"] in meridian.DECISIONS
+    assert {r["subject"] for r in journal.leaderboard(store, acct)["rows"] if r["held"]}                                 # monitoring: holdings are scored
+    verify_cash_identity(store, acct)
+    assert store.events.verify_chain() > 0
+    outs = journal.outcomes(store, acct, t2)
+    assert len(outs) == len(d1["actions"]) + len(d2["actions"]) and all(o["since_decision"] is not None for o in outs)
