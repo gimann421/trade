@@ -1,8 +1,8 @@
 {
- "asof": "2026-12-21",
- "benchmark_nav": 98890.21126835355,
+ "asof": "2026-12-22",
+ "benchmark_nav": 98739.378275758,
  "decisions": 2,
- "excess_return": 0.008618346342889938,
+ "excess_return": 0.01215568073465545,
  "first_decision": "2026-10-30",
  "holdings": [
   "ABBV",
@@ -96,12 +96,12 @@
   "WYNN"
  ],
  "last_decision": "2026-11-30",
- "membership_last_row": "2026-12-21",
- "nav": 99742.48135898578,
+ "membership_last_row": "2026-12-22",
+ "nav": 99939.6226340165,
  "rule": "stock_lowaccruals_quintile",
  "scored": 444,
  "start": "2026-10-30",
  "state": "running",
  "strategy_rule": "lowaccruals_quintile",
- "total_return": -0.002575186410142205
+ "total_return": -0.0006037736598349941
 }

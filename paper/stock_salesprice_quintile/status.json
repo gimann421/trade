@@ -1,9 +1,9 @@
 {
- "asof": "2026-12-21",
- "benchmark_nav": 99342.60035114808,
+ "asof": "2026-12-22",
+ "benchmark_nav": 99081.98446682525,
  "caveat": "Weaker pass: mostly an industry tilt (industry-neutral version +1.1% / +1.7%), book/price was negative, within-industry 2017-22 edge was -1.2%. Universe is current S&P 500 members with SEC revenue and share data (survivorship). 218 hypotheses tested.",
  "decisions": 1,
- "excess_return": -0.020852867032416955,
+ "excess_return": -0.017381136134804298,
  "first_decision": "2026-11-30",
  "holdings": [
   "AIG",
@@ -73,12 +73,12 @@
   "VTRS"
  ],
  "last_decision": "2026-11-30",
- "membership_last_row": "2026-12-21",
- "nav": 97271.02231537105,
+ "membership_last_row": "2026-12-22",
+ "nav": 97359.8270063008,
  "rule": "stock_salesprice_quintile",
  "scored": 326,
  "start": "2026-11-01",
  "state": "running",
  "strategy_rule": "salesprice_quintile",
- "total_return": -0.027289776846289415
+ "total_return": -0.02640172993699208
 }
