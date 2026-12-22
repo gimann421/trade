@@ -72,7 +72,12 @@ def main(argv: list[str] | None = None) -> int:
             from .agents.runner import run_paper
             from .timeutil import utcnow
             fb = json.load(open(args.fallback_marks)) if args.fallback_marks else None
-            print(json.dumps(run_paper(Store.open(args.db), utcnow(), fb), indent=2))
+            store = Store.open(args.db)
+            res = {"paper": run_paper(store, utcnow(), fb)}
+            if args.snapshot:                       # also manage the shadow copy of the owner's real portfolio (never places real orders)
+                from .agents.runner import run_shadow
+                res["shadow"] = run_shadow(store, utcnow(), args.snapshot, _data_adapter(), fb)
+            print(json.dumps(res, indent=2))
         elif args.command == "judgment":
             if not (args.snapshot and args.state):
                 raise NexusError("judgment needs --snapshot and --state (the calls file)")

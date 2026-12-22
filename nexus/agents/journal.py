@@ -56,7 +56,7 @@ def outcomes(store, account_id: str, now: datetime, benchmark: str = "EQ:US:VTI"
 def paralysis_audit(store, account_id: str, now: datetime, window: int = 20, streak_trigger: int = 5) -> dict:
     """Track actionable opportunities versus decisions taken. Repeated no-trade outcomes trigger a diagnostic review.
     The audit only reports; it never forces a trade and never changes a hurdle."""
-    rows = store.conn.execute("SELECT run_id, decision_type, hurdle, record_json FROM meridian_runs WHERE account_id=? AND record_json NOT LIKE '%\"blocked_by_data\": true%' ORDER BY run_at DESC LIMIT ?", (account_id, window)).fetchall()
+    rows = store.conn.execute("SELECT run_id, decision_type, hurdle, record_json FROM meridian_runs WHERE account_id=? AND record_json NOT LIKE '%\"blocked_by_data\": true%' AND regime != 'Unclassified' ORDER BY run_at DESC LIMIT ?", (account_id, window)).fetchall()
     if not rows:
         return {"runs": 0, "findings": []}
     recs = [(r["decision_type"], r["hurdle"], json.loads(r["record_json"])) for r in rows]
