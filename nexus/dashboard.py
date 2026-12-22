@@ -90,6 +90,23 @@ def render(store: Store, jobs: list[JobSpec], now: datetime, fallback_marks: dic
     from .promotion import current_tier
     hr = "".join(f"<tr><td>{e(h['hyp_id'])}</td><td>v{e(h['v'])}</td><td>{e(current_tier(store, h['hyp_id'], h['v']))}</td></tr>" for h in hy)
     sections.append(f"<section><h2>Research lab</h2><table><tr><th>Hypothesis</th><th>Version</th><th>Tier</th></tr>{hr or '<tr><td colspan=3>No hypotheses registered yet</td></tr>'}</table></section>")
+    # --- MERIDIAN: decisions, opportunity leaderboard, paralysis audit, learning ---
+    from .agents import journal, learning
+    mer = []
+    for a in store.conn.execute("SELECT DISTINCT account_id FROM meridian_runs").fetchall():
+        acct = store.conn.execute("SELECT name, kind FROM ledger_accounts WHERE account_id=?", (a[0],)).fetchone()
+        lb = journal.leaderboard(store, a[0], 8)
+        jr = journal.journal(store, a[0], 8)
+        lbr = "".join(f"<tr><td>{e(r['rank'])}</td><td>{e(r['subject'])}{' (held)' if r['held'] else ''}</td><td class=n>{e(r['score'])}</td><td class=n>{e(r['gap_to_hurdle'])}</td></tr>" for r in lb["rows"])
+        jrr = "".join(f"<tr><td>{e(r['run_at'][:16])}</td><td>{e(r['regime'])}</td><td class=n>{e(r['hurdle'])}</td><td>{e(r['headline'][:180])}</td></tr>" for r in jr)
+        pa = store.conn.execute("SELECT findings_json FROM paralysis_audits WHERE account_id=? ORDER BY at DESC LIMIT 1", (a[0],)).fetchone()
+        pf = "".join(f"<li>{e(x)}</li>" for x in (json.loads(pa[0]) if pa else [])) or "<li>no paralysis findings</li>"
+        mer.append(f"<h3>{e(acct['kind'])}: {e(acct['name'])}</h3><p>Regime {e(lb.get('regime'))}, hurdle {e(lb.get('hurdle'))}, reserve-cash score {e(lb.get('reserve_cash_score'))}. "
+                   f"Hypothetical decisions only.</p><h4>Opportunity leaderboard</h4><table><tr><th>#</th><th>Name</th><th>Score</th><th>Gap to hurdle (negative = clears it)</th></tr>{lbr}</table>"
+                   f"<h4>Decision journal</h4><table><tr><th>When</th><th>Regime</th><th>Hurdle</th><th>Decision</th></tr>{jrr}</table><h4>Paralysis audit</h4><ul>{pf}</ul>")
+    cal = learning.calibration(store, now)
+    mer.append(f"<h3>Learning loop</h3><p>{e(cal['status'] if 'status' in cal else '')} Score vs forward {cal['horizon_sessions']}-session returns: {cal['observations']} observations.</p>")
+    sections.append(f"<section><h2>MERIDIAN decisions (shadow and paper; never real orders)</h2>{''.join(mer) if mer else '<p>No MERIDIAN runs yet.</p>'}</section>")
     # --- risk, health, audit ---
     h = health_report(store, jobs, now)
     dq = store.conn.execute("SELECT payload_json, recorded_at FROM events WHERE event_type='data.quality_failed' ORDER BY seq DESC LIMIT 8").fetchall()
