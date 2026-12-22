@@ -37,6 +37,10 @@ def _stamp(store: Store, now: datetime) -> datetime:
     return max(now, store._clock())
 
 
+def _blocked(rec: dict) -> bool:
+    return bool(rec.get("blocked_by_data")) or rec.get("regime") == "Unclassified"      # (older records lacked the flag)
+
+
 def _sha(obj) -> str:
     return hashlib.sha256(json.dumps(obj, sort_keys=True, default=str).encode()).hexdigest()
 
@@ -57,7 +61,7 @@ def _size(score: float, hurdle: float, vol60: float, conf: float, cap: float) ->
 
 def _prior_no_trade_streak(store: Store, account_id: str) -> int:
     n = 0
-    for r in store.conn.execute("SELECT decision_type FROM meridian_runs WHERE account_id=? AND record_json NOT LIKE '%\"blocked_by_data\": true%' ORDER BY run_at DESC", (account_id,)):
+    for r in store.conn.execute("SELECT decision_type FROM meridian_runs WHERE account_id=? AND record_json NOT LIKE '%\"blocked_by_data\": true%' AND regime != 'Unclassified' ORDER BY run_at DESC", (account_id,)):
         if r[0] in ("HOLD / MAINTAIN", "WAIT FOR A SPECIFIC TRIGGER", "NO ACTION"):
             n += 1
         else:
@@ -127,9 +131,10 @@ def run_cycle(store: Store, account_id: str, now: datetime, symbols: list[str], 
     kind = LedgerKind(acct["kind"])
     if kind is LedgerKind.ACTUAL:
         raise NexusError("MERIDIAN manages shadow and paper portfolios only; the ACTUAL ledger is never ordered against")
+    now = _stamp(store, now)                                  # ledger entries made moments ago (e.g. a freshly opened shadow) must be visible
     day = f"run-{account_id}-{now.date().isoformat()}"
     today = store.conn.execute("SELECT run_id, record_json FROM meridian_runs WHERE run_id=? OR run_id LIKE ? ORDER BY run_at", (day, day + "-r%")).fetchall()
-    prior = today[-1] if today and not json.loads(today[-1]["record_json"]).get("blocked_by_data") else None
+    prior = today[-1] if today and not _blocked(json.loads(today[-1]["record_json"])) else None
     run_id = prior["run_id"] if prior else (day if not today else f"{day}-r{len(today) + 1}")     # a data-blocked run is superseded by the next attempt
     settled = settle_pending(store, account_id, now)
     if prior:                                                    # idempotent: finish any unplaced orders, return the stored record
@@ -154,13 +159,15 @@ def run_cycle(store: Store, account_id: str, now: datetime, symbols: list[str], 
     base = {"run_id": run_id, "account_id": account_id, "account_kind": kind.value, "label": label, "scoring_version": SCORING_VERSION,
             "data_gaps": gaps, "stale_data": stale, "decided_at": to_iso(_stamp(store, now))}
     unpriced = [i for i in state.positions if i not in marks]
-    if bench is None or unpriced or not feats:
+    if bench is None or unpriced or not feats or (state.cash + sum((q * marks[i] for i, q in state.positions.items()), ZERO)) <= 0:
         if bench is None:
             why = "benchmark price data is stale or unavailable, so the regime cannot be classified"
         elif unpriced:
             why = f"held instruments without a valid price ({', '.join(_sym(i) for i in unpriced)}): NAV is unpriceable"
-        else:
+        elif not feats:
             why = "no instrument has enough fresh history"
+        else:
+            why = "the portfolio has no positive value to manage"
         return _finish(store, {**base, "regime": "Unclassified", "hurdle": {"final": 0.0, "explanation": "not computed"}, "decision_type": "NO ACTION",
                                "headline": f"NO ACTION: {why}. Hard veto: critical pricing data invalid or missing.",
                                "blocked_by_data": True, "actions": [], "no_trade": {"reason": why, "actionable_when": "valid benchmark and holding prices are ingested"}},
@@ -222,7 +229,10 @@ def run_cycle(store: Store, account_id: str, now: datetime, symbols: list[str], 
     ranked = sorted(candidates, key=lambda i: -scores[i].value)
     buys, used_src = [], set()
     holdings_src = {i: holding_source(i, scores[i].value, q, marks[i], None if basis_total.get(i) is None else Decimal(str(basis_total[i])) / q, cost_bps)
-                    for i, q in state.positions.items() if i in scores and i not in protected and i not in sells}
+                    for i, q in state.positions.items() if i in scores and i not in protected}
+    for j, sl in sells.items():                                    # a planned sale can fund a buy once it fills; only that sale's proceeds are available
+        if j in holdings_src:
+            holdings_src[j].available_usd = sl["usd"]
     best_fail = None
     for i in ranked:
         s = scores[i]
@@ -247,7 +257,8 @@ def run_cycle(store: Store, account_id: str, now: datetime, symbols: list[str], 
         if not options:
             best_fail = best_fail or (i, "no funding source available (no free cash and no sellable holding)")
             continue
-        e, src, amt = max(options, key=lambda t: t[0])
+        full = [o for o in options if o[2] >= 0.8 * usd]            # prefer a source that can fund the whole position over a better-scoring sliver
+        e, src, amt = max(full or options, key=lambda t: t[0])
         if e < MIN_EDGE:
             best_fail = best_fail or (i, f"edge over its best funding source ({src.subject}) is {e:+.1f} points, below the {MIN_EDGE:.1f} minimum")
             continue
@@ -268,6 +279,12 @@ def run_cycle(store: Store, account_id: str, now: datetime, symbols: list[str], 
                "horizon": "6-12 months, reviewed every run", "review": "re-scored every run; exits when it scores below reserve cash"}
         if src.kind == "CASH":
             cash_free -= float(q * px)
+        elif src.subject in sells:
+            used_src.add(src.subject)
+            act["status"] = "awaiting_proceeds"
+            act["funded_by"] = src.subject
+            act["type"] = "ROTATE"
+            sells[src.subject]["type"] = "ROTATE"
         else:
             used_src.add(src.subject)
             need = float(q * px)

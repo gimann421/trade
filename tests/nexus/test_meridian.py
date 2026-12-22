@@ -152,3 +152,30 @@ def test_data_blocked_run_is_superseded_by_the_next_attempt_and_not_counted_as_i
     second = meridian.run_cycle(store, acct, clock.now, ["SPY", "AA", "BB"])
     assert second["run_id"].endswith("-r2") and not second.get("blocked_by_data") and second["actions"]
     assert journal.paralysis_audit(store, acct, clock.now)["no_trade_streak"] == 0
+
+
+def _snapshot(tmp_path, clock, cash, holdings):
+    p = tmp_path / "snap.json"
+    p.write_text(json.dumps({"as_of": clock.now.isoformat(), "source": "test statement", "confirmed_by": "owner", "cash": {"USD": cash},
+                             "holdings": holdings, "estimated_fields": []}))
+    return str(p)
+
+
+def test_shadow_never_sells_or_funds_from_the_owners_index_funds(store, clock, tmp_path):
+    import nexus.agents.runner as r
+    spec = {**STRONG, "VTI": -0.0030, "VXUS": -0.0030, "RSP": -0.0030}      # all three index funds look terrible
+    now = world(store, clock, spec)
+    r.UNIVERSE = list(STRONG)
+    snap = _snapshot(tmp_path, clock, "100", {"VTI": {"quantity": "200", "cost_basis": "20000"}, "VXUS": {"quantity": "200", "cost_basis": "20000"},
+                                              "RSP": {"quantity": "100", "cost_basis": "10000"}, "DD": {"quantity": "300", "cost_basis": "10000"}})
+    out = r.run_shadow(store, now, snap)
+    sells = {a["instrument_id"] for a in out["actions"] if a["side"] == "SELL"}
+    assert iid("DD") in sells and not ({iid("VTI"), iid("VXUS"), iid("RSP")} & sells)
+    funded = {a.get("funded_by") for a in out["actions"] if a.get("funded_by")}
+    assert funded <= {iid("DD")}
+    assert out["actions"] and all(a["instrument_id"] not in (iid("VTI"), iid("VXUS"), iid("RSP")) for a in out["actions"])
+    # the real-account ledger only ever received the snapshot; orders target the shadow ledger
+    kinds = {store.conn.execute("SELECT kind FROM ledger_accounts WHERE account_id=?", (o[0],)).fetchone()[0] for o in store.conn.execute("SELECT DISTINCT account_id FROM orders")}
+    assert kinds == {"SHADOW"}
+    again = r.run_shadow(store, now, snap)                                   # idempotent: same shadow, same day
+    assert again["reused"] and len(store.list_accounts(LedgerKind.SHADOW)) == 1
