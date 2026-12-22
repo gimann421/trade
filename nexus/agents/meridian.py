@@ -57,7 +57,7 @@ def _size(score: float, hurdle: float, vol60: float, conf: float, cap: float) ->
 
 def _prior_no_trade_streak(store: Store, account_id: str) -> int:
     n = 0
-    for r in store.conn.execute("SELECT decision_type FROM meridian_runs WHERE account_id=? ORDER BY run_at DESC", (account_id,)):
+    for r in store.conn.execute("SELECT decision_type FROM meridian_runs WHERE account_id=? AND record_json NOT LIKE '%\"blocked_by_data\": true%' ORDER BY run_at DESC", (account_id,)):
         if r[0] in ("HOLD / MAINTAIN", "WAIT FOR A SPECIFIC TRIGGER", "NO ACTION"):
             n += 1
         else:
@@ -127,8 +127,10 @@ def run_cycle(store: Store, account_id: str, now: datetime, symbols: list[str], 
     kind = LedgerKind(acct["kind"])
     if kind is LedgerKind.ACTUAL:
         raise NexusError("MERIDIAN manages shadow and paper portfolios only; the ACTUAL ledger is never ordered against")
-    run_id = f"run-{account_id}-{now.date().isoformat()}"
-    prior = store.conn.execute("SELECT record_json FROM meridian_runs WHERE run_id=?", (run_id,)).fetchone()
+    day = f"run-{account_id}-{now.date().isoformat()}"
+    today = store.conn.execute("SELECT run_id, record_json FROM meridian_runs WHERE run_id=? OR run_id LIKE ? ORDER BY run_at", (day, day + "-r%")).fetchall()
+    prior = today[-1] if today and not json.loads(today[-1]["record_json"]).get("blocked_by_data") else None
+    run_id = prior["run_id"] if prior else (day if not today else f"{day}-r{len(today) + 1}")     # a data-blocked run is superseded by the next attempt
     settled = settle_pending(store, account_id, now)
     if prior:                                                    # idempotent: finish any unplaced orders, return the stored record
         rec = json.loads(prior["record_json"])
@@ -161,7 +163,7 @@ def run_cycle(store: Store, account_id: str, now: datetime, symbols: list[str], 
             why = "no instrument has enough fresh history"
         return _finish(store, {**base, "regime": "Unclassified", "hurdle": {"final": 0.0, "explanation": "not computed"}, "decision_type": "NO ACTION",
                                "headline": f"NO ACTION: {why}. Hard veto: critical pricing data invalid or missing.",
-                               "actions": [], "no_trade": {"reason": why, "actionable_when": "valid benchmark and holding prices are ingested"}},
+                               "blocked_by_data": True, "actions": [], "no_trade": {"reason": why, "actionable_when": "valid benchmark and holding prices are ingested"}},
                        [], now, settled, fallback_marks)
     nav = state.cash + sum((q * marks[i] for i, q in state.positions.items()), ZERO)
     navf = float(nav)
