@@ -118,12 +118,12 @@ def test_paralysis_audit_reports_but_never_forces_a_trade(store, clock):
     flat = {"SPY": 0.0, "AA": 0.0002, "BB": -0.0005}
     now = world(store, clock, flat)
     acct = sleeve.ensure_sleeve(store, now)
-    for k in range(6):                                                                    # six consecutive days without a trade
+    for k in range(3):                                                                    # three consecutive days without a trade (later days would be data-blocked)
         t = now + timedelta(days=k)
         clock.now = t
         meridian.run_cycle(store, acct, t, list(flat))
-    audit = journal.paralysis_audit(store, acct, clock.now, streak_trigger=5)
-    assert audit["no_trade_streak"] >= 5 and audit["findings"]
+    audit = journal.paralysis_audit(store, acct, clock.now, streak_trigger=3)
+    assert audit["no_trade_streak"] >= 3 and audit["findings"]
     assert store.conn.execute("SELECT COUNT(*) FROM orders").fetchone()[0] == 0
 
 
@@ -135,3 +135,20 @@ def test_runner_creates_paper_sleeve_and_summarises(store, clock):
     out = r.run_paper(store, now)
     assert out["decision_type"] == "BUY / ADD" and out["actions"] and "paralysis_audit" in out
     assert store.list_accounts(LedgerKind.PAPER_SLEEVE)[0].name == runner.PAPER_NAME
+
+
+def test_data_blocked_run_is_superseded_by_the_next_attempt_and_not_counted_as_inaction(store, clock):
+    now = world(store, clock, {"AA": 0.002})                                  # no SPY: blocked
+    acct = sleeve.ensure_sleeve(store, now)
+    first = meridian.run_cycle(store, acct, now, ["AA"])
+    assert first["blocked_by_data"] and first["decision_type"] == "NO ACTION"
+    # the benchmark arrives later the same day: a new run is allowed and acts
+    ad = FixtureAdapter(series("SPY", 0.0007) + series("AA", 0.003) + series("BB", 0.0025), clock=clock)
+    for s in ("SPY", "BB"):
+        store.register_instrument(Instrument(iid(s), {"alpaca": s}, AssetClass.EQUITY, "USD", "America/New_York", capability_tier=CapabilityTier.R3))
+    for s in ("SPY", "BB", "AA"):
+        ingest_daily_bars(store, ad, iid(s), SESS[0], SESS[-1])
+    clock.advance(minutes=5)
+    second = meridian.run_cycle(store, acct, clock.now, ["SPY", "AA", "BB"])
+    assert second["run_id"].endswith("-r2") and not second.get("blocked_by_data") and second["actions"]
+    assert journal.paralysis_audit(store, acct, clock.now)["no_trade_streak"] == 0
