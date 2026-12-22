@@ -159,3 +159,39 @@ def test_drop_bad_price_symbols_removes_non_positive_history():
     closes = pd.DataFrame({"IP": [-42.0, -43.0, 32.0], "AAA": [10.0, 11.0, 12.0], "BBB": [5.0, None, 6.0]})
     out = drop_bad_price_symbols(closes)
     assert list(out.columns) == ["AAA", "BBB"]
+
+
+def test_fetch_membership_falls_back_to_the_saved_file(tmp_path, monkeypatch):
+    import urllib.error
+    import core.universe as u
+    saved = tmp_path / "members.csv"
+    saved.write_text("date,tickers\n2026-01-01,\"AAA,BBB\"\n")
+    monkeypatch.setattr(u, "MEMBERS_PATH", saved)
+    def boom(*a, **k):
+        raise urllib.error.HTTPError("x", 404, "Not Found", None, None)
+    monkeypatch.setattr(u.urllib.request, "urlopen", boom)
+    info = u.fetch_membership("http://example.invalid/x.csv")
+    assert info["rows"] == 1 and saved.read_text().startswith("date,tickers")
+
+
+def test_splice_membership_keeps_saved_history_and_adds_newer_rows():
+    from core.universe import splice_membership
+    saved = b'date,tickers\n2026-01-01,"AAA,BBB"\n2026-02-01,"AAA,BBB,CCC"\n'
+    backup = b'date,tickers\n2026-02-01,"AAA,BBB,CCC"\n2026-03-01,"AAA,CCC,DDD"\n'
+    out = splice_membership(saved, backup).decode()
+    assert "2026-01-01" in out and "2026-03-01" in out and "DDD" in out
+    # a backup that disagrees on the saved file's last date is ignored
+    bad = b'date,tickers\n2026-02-01,"ZZZ"\n2026-03-01,"ZZZ"\n'
+    assert splice_membership(saved, bad) == saved
+
+
+def test_fetch_membership_uses_the_saved_file_when_both_sources_fail(tmp_path, monkeypatch):
+    import urllib.error
+    import core.universe as u
+    saved = tmp_path / "members.csv"
+    saved.write_text('date,tickers\n2026-01-01,"AAA,BBB"\n')
+    monkeypatch.setattr(u, "MEMBERS_PATH", saved)
+    def boom(*a, **k):
+        raise urllib.error.HTTPError("x", 404, "Not Found", None, None)
+    monkeypatch.setattr(u.urllib.request, "urlopen", boom)
+    assert u.fetch_membership("http://x.invalid/a", "http://x.invalid/b")["rows"] == 1
