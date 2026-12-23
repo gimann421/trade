@@ -229,3 +229,20 @@ def test_full_decision_cycle_decide_execute_hold_and_audit(store, clock):
     assert store.events.verify_chain() > 0
     outs = journal.outcomes(store, acct, t2)
     assert len(outs) == len(d1["actions"]) + len(d2["actions"]) and all(o["since_decision"] is not None for o in outs)
+
+
+def test_pending_orders_are_not_decided_twice(store, clock):
+    now = world(store, clock, STRONG)
+    sh = store.create_account(LedgerKind.SHADOW, "s").account_id
+    record_entry(store, sh, "DEPOSIT", now, cash_delta="20000")
+    record_entry(store, sh, "ADJUSTMENT", now, instrument_id=iid("DD"), qty_delta="100", note="opening")
+    first = meridian.run_cycle(store, sh, now, list(STRONG))
+    assert any(a["side"] == "SELL" and a["instrument_id"] == iid("DD") for a in first["actions"])
+    clock.advance(days=1)
+    second = meridian.run_cycle(store, sh, now + timedelta(days=1), list(STRONG))          # the sale has not filled yet
+    assert not any(a["side"] == "SELL" and a["instrument_id"] == iid("DD") for a in second["actions"])
+    n = store.conn.execute("SELECT COUNT(*) FROM orders WHERE account_id=? AND client_key LIKE '%DD:SELL'", (sh,)).fetchone()[0]
+    assert n == 1
+    buys = [a["instrument_id"] for a in first["actions"] if a["side"] == "BUY"]
+    again = [a["instrument_id"] for a in second["actions"] if a["side"] == "BUY"]
+    assert not set(buys) & set(again) or all(a["post_trade_weight"] <= meridian.position_limit(store) + 1e-6 for a in second["actions"])
