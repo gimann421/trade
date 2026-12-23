@@ -1,6 +1,6 @@
 {
- "asof": "2026-12-22",
- "benchmark_nav": 101237.55453562734,
+ "asof": "2026-12-23",
+ "benchmark_nav": 101938.73276890787,
  "decisions": 16,
  "decisions_changed_since_recorded": [
   {
@@ -136,7 +136,7 @@
    ]
   }
  ],
- "excess_return": 0.11461118675722304,
+ "excess_return": 0.11247425935763156,
  "first_decision": "2026-10-16",
  "holdings": [
   "ACN",
@@ -192,10 +192,10 @@
  ],
  "kind": "snapshot",
  "last_decision": "2026-12-21",
- "nav": 112840.51080535467,
+ "nav": 113404.2162369463,
  "rule": "stock_rev5_h3_band40",
  "start": "2026-10-16",
  "state": "running",
  "strategy_rule": "rev5_h3_band40_s",
- "total_return": 0.12840510805354666
+ "total_return": 0.13404216236946298
 }
