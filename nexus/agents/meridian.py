@@ -97,13 +97,42 @@ def settle_pending(store: Store, account_id: str, now: datetime) -> list:
             px = Decimal(str(bars[-1].close))
             usd = min(Decimal(str(a["usd"])), state.cash * Decimal("0.99"))
             qty = (usd / px).quantize(Decimal("1"), rounding=ROUND_DOWN)
+            marks = {i: Decimal(str(bars_known_at(store, i, now)[-1].close)) for i in state.positions if bars_known_at(store, i, now)}
+            if all(i in marks for i in state.positions):         # never let late-settled buys push a name past the position limit
+                nav = state.cash + sum((q * marks[i] for i, q in state.positions.items()), ZERO)
+                room = Decimal(str(position_limit(store))) * nav - state.positions.get(a["instrument_id"], ZERO) * px
+                qty = min(qty, (room / px).quantize(Decimal("1"), rounding=ROUND_DOWN)) if room > 0 else ZERO
             if qty < 1 or qty * px < MIN_TRADE_USD:
-                out.append({"run": r["run_id"], "instrument": a["instrument_id"], "result": "proceeds too small"})
+                out.append({"run": r["run_id"], "instrument": a["instrument_id"], "result": "proceeds too small or position limit reached"})
                 continue
             oid = propose_order(store, OrderRequest(account_id, a["instrument_id"], "BUY", str(qty), AGENT, SCORING_VERSION,
                                                     f"{a['rationale']} (funded by sale of {_sym(a['funded_by'])}, run {r['run_id']})", client_key=key), _stamp(store, now))
             out.append({"run": r["run_id"], "instrument": a["instrument_id"], "result": current_state(store, oid).value})
     return out
+
+
+def pending_effects(store: Store, account_id: str) -> tuple[dict, Decimal]:
+    """Orders already decided but not yet filled (open simulator orders, and buys still awaiting sale proceeds).
+    A run must see them, or it would decide the same trade again every day until the fill arrives."""
+    qty: dict[str, Decimal] = {}
+    notional = ZERO
+    for o in store.conn.execute("SELECT order_id, instrument_id, side, quantity FROM orders WHERE account_id=?", (account_id,)).fetchall():
+        if current_state(store, o["order_id"]) in (OrderState.ACCEPTED_BY_SIMULATOR, OrderState.PARTIALLY_FILLED):
+            q = Decimal(o["quantity"])
+            qty[o["instrument_id"]] = qty.get(o["instrument_id"], ZERO) + (q if o["side"] == "BUY" else -q)
+            if o["side"] == "BUY":
+                notional += q            # priced by the caller at the last close
+    awaiting: dict[str, Decimal] = {}
+    for r in store.conn.execute("SELECT run_id, record_json FROM meridian_runs WHERE account_id=?", (account_id,)).fetchall():
+        for a in json.loads(r["record_json"])["actions"]:
+            if a.get("status") == "awaiting_proceeds" and not store.conn.execute(
+                    "SELECT 1 FROM orders WHERE account_id=? AND client_key=?", (account_id, f"mer:{r['run_id']}:{a['instrument_id']}:BUY")).fetchone():
+                funding = store.conn.execute("SELECT order_id FROM orders WHERE account_id=? AND client_key=?", (account_id, f"mer:{r['run_id']}:{a['funded_by']}:SELL")).fetchone()
+                if funding and current_state(store, funding[0]) not in (OrderState.REJECTED, OrderState.EXPIRED, OrderState.CANCELED):
+                    awaiting[a["instrument_id"]] = awaiting.get(a["instrument_id"], ZERO) + Decimal(a["quantity"])
+    for i, q in awaiting.items():
+        qty[i] = qty.get(i, ZERO) + q
+    return qty, notional
 
 
 def _execute(store: Store, record: dict, now: datetime, fallback_marks) -> list:
@@ -142,7 +171,20 @@ def run_cycle(store: Store, account_id: str, now: datetime, symbols: list[str], 
         return {**rec, "execution": _execute(store, rec, now, fallback_marks), "settled": settled, "reused": True}
     protected = frozenset(protected or ())
     basis_total = basis_total or {}
-    state = state_from_entries(store, account_id, now)
+    real_state = state_from_entries(store, account_id, now)
+    pend, _ = pending_effects(store, account_id)
+    from ..accounting import AccountState
+    pos = dict(real_state.positions)
+    for i, q in pend.items():
+        pos[i] = pos.get(i, ZERO) + q
+    pos = {i: q for i, q in pos.items() if q > 0}
+    cash_eff = real_state.cash
+    for o in store.conn.execute("SELECT order_id, instrument_id, quantity FROM orders WHERE account_id=? AND side='BUY'", (account_id,)).fetchall():
+        if current_state(store, o["order_id"]) in (OrderState.ACCEPTED_BY_SIMULATOR, OrderState.PARTIALLY_FILLED):
+            b = bars_known_at(store, o["instrument_id"], now)
+            if b:
+                cash_eff -= Decimal(o["quantity"]) * Decimal(str(b[-1].close))
+    state = AccountState(account_id, cash_eff, pos)
     ids = sorted({iid(s) for s in symbols} | set(state.positions))
     bars = {i: bars_known_at(store, i, now) for i in ids}
     gate = DecisionDataGate(store)
@@ -152,6 +194,7 @@ def run_cycle(store: Store, account_id: str, now: datetime, symbols: list[str], 
     feats = {i: f for i, f in feats.items() if f is not None}
     gaps = sorted(i for i in ids if i not in feats)
     marks = {i: Decimal(str(bars[i][-1].close)) for i in state.positions if bars.get(i)}
+    base_pending = {i: q for i, q in pend.items()}
     for i in state.positions:
         if i not in marks and fallback_marks and i in fallback_marks:
             marks[i] = Decimal(str(fallback_marks[i]))
@@ -207,6 +250,8 @@ def run_cycle(store: Store, account_id: str, now: datetime, symbols: list[str], 
     for i, q in state.positions.items():
         if i in protected or i not in scores:
             continue
+        if i not in real_state.positions or q > real_state.positions[i]:
+            continue                                         # nothing real to sell yet (the position is only a pending buy)
         px = marks[i]
         bps = basis_total.get(i)
         src = holding_source(i, scores[i].value, q, px, None if bps is None else Decimal(str(bps)) / q, cost_bps)
