@@ -195,3 +195,18 @@ def test_fetch_membership_uses_the_saved_file_when_both_sources_fail(tmp_path, m
         raise urllib.error.HTTPError("x", 404, "Not Found", None, None)
     monkeypatch.setattr(u.urllib.request, "urlopen", boom)
     assert u.fetch_membership("http://x.invalid/a", "http://x.invalid/b")["rows"] == 1
+
+
+def test_price_held_names_adds_a_price_for_a_name_that_left_the_index():
+    import pandas as pd
+    from core.paper_runner import price_held_names
+    seen = {}
+    def fake(symbols, start, end):
+        seen["symbols"] = list(symbols)
+        return pd.DataFrame({"BLDR": [45.0, 46.7]}, index=pd.to_datetime(["2026-12-21", "2026-12-22"]))
+    out = price_held_names({"ACN": 200.0}, {"ACN", "BLDR"}, fetch=fake)
+    assert out == {"ACN": 200.0, "BLDR": 46.7} and seen["symbols"] == ["BLDR"]
+    assert price_held_names({"ACN": 1.0}, {"ACN"}, fetch=fake) == {"ACN": 1.0}       # nothing missing: no call
+    def broken(*a, **k):
+        raise RuntimeError("data down")
+    assert price_held_names({}, {"BLDR"}, fetch=broken) == {}
