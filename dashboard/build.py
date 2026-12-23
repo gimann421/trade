@@ -50,6 +50,14 @@ for p in sorted(ls.split())[-6:]:
         if d: journal[day][d.get("strategy") or "other"][d.get("action")] += 1
 
 # ---- Alpaca paper account (read only)
+def _safe_err(e):
+    """Error type plus message, with any configured secret values removed."""
+    msg = str(e)[:200]
+    for k, v in os.environ.items():
+        if v and len(v) >= 6 and any(w in k.upper() for w in ("KEY", "SECRET", "TOKEN", "CONTACT")):
+            msg = msg.replace(v, "***")
+    print("account read failed:", type(e).__name__, msg, file=sys.stderr)
+    return type(e).__name__ + ": " + msg
 acct = dict(ok=False)
 try:
     sys.path.insert(0, ROOT)
@@ -73,8 +81,10 @@ try:
         d = o.created_at.strftime("%Y-%m-%d"); st = str(getattr(o.status, "value", o.status))
         by.setdefault(d, {}).setdefault(k, {}).setdefault(st, 0); by[d][k][st] += 1
     acct["orders_by_day"] = {d: by[d] for d in sorted(by)[-5:]}
+except ModuleNotFoundError as e:
+    acct["error"] = "missing library: %s (pip install alpaca-py pandas)" % (e.name or "unknown")
 except Exception as e:
-    acct["error"] = type(e).__name__
+    acct["error"] = _safe_err(e)
 
 # ---- rule search ledger
 STRICT = {177: "Low accruals", 189: "R&D intensity", 218: "Sales to price (weak pass: mostly an industry bet)"}  # passes of the strict rule-search bar (ledger status 'supported' is broader)
