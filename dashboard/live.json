@@ -3,65 +3,93 @@
   {
    "name": "Short-horizon reversal orders (15:38 start, orders 15:55)",
    "when": "Weekdays 15:38",
-   "next": "2026-11-05T20:38:00Z",
-   "last": null,
-   "last_status": null
+   "next": "2026-12-24T20:38:00Z",
+   "last": "2026-12-23T20:38:29Z",
+   "last_status": "ok"
   },
   {
    "name": "Morning catch-up for missed orders",
    "when": "Weekdays 09:36",
-   "next": "2026-11-05T14:36:00Z",
-   "last": "2026-11-04T14:36:47Z",
+   "next": "2026-12-25T14:36:00Z",
+   "last": "2026-12-24T14:36:33Z",
    "last_status": "ok"
   },
   {
    "name": "Daily shadow record run",
    "when": "Weekdays 17:10",
-   "next": "2026-11-05T22:10:00Z",
-   "last": "2026-11-04T22:10:51Z",
+   "next": "2026-12-24T22:10:00Z",
+   "last": "2026-12-23T22:10:31Z",
    "last_status": "ok"
   },
   {
    "name": "XLK gap-fade evening orders",
    "when": "Weekdays 17:24",
-   "next": "2026-11-05T22:24:00Z",
-   "last": "2026-11-04T22:24:31Z",
+   "next": "2026-12-24T22:24:00Z",
+   "last": "2026-12-23T22:24:17Z",
    "last_status": "ok"
   },
   {
    "name": "Month-end shadow run",
    "when": "Days 26-2, 18:20",
-   "next": "2026-11-26T23:20:00Z",
+   "next": "2026-12-26T23:20:00Z",
    "last": "2026-11-02T23:20:37Z",
    "last_status": "ok"
   },
   {
    "name": "Month-end paper orders (stock rules)",
    "when": "Days 26-2, 18:31",
-   "next": "2026-11-26T23:31:00Z",
-   "last": "2026-11-02T23:31:27Z",
+   "next": "2026-12-26T23:31:00Z",
+   "last": "2026-12-02T23:32:10Z",
    "last_status": "ok"
   },
   {
    "name": "Monthly summary",
    "when": "1st of month, 09:07",
-   "next": "2026-12-01T14:07:00Z",
-   "last": "2026-11-01T14:10:56Z",
+   "next": "2027-01-01T14:07:00Z",
+   "last": "2026-12-01T14:11:02Z",
    "last_status": "ok"
   },
   {
    "name": "Bitcoin swing refresh",
    "when": "Every 4 hours (:16)",
-   "next": "2026-11-05T04:16:00Z",
-   "last": null,
-   "last_status": null
+   "next": "2026-12-24T16:16:00Z",
+   "last": "2026-12-24T12:16:32Z",
+   "last_status": "ok"
   },
   {
    "name": "Polymarket results check",
    "when": "One time",
-   "next": "2026-11-05T01:06:00Z",
+   "next": null,
    "last": null,
    "last_status": null
+  },
+  {
+   "name": "Dashboard refresh (this page)",
+   "when": "Hourly :20",
+   "next": "2026-12-24T16:20:00Z",
+   "last": "2026-12-24T15:20:38Z",
+   "last_status": "ok"
+  },
+  {
+   "name": "NEXUS strategy search cycle",
+   "when": "Daily 12:24 UTC",
+   "next": "2026-12-25T12:24:00Z",
+   "last": "2026-12-24T12:24:19Z",
+   "last_status": "ok"
+  },
+  {
+   "name": "NEXUS proactive suggestions",
+   "when": "Weekdays 16:27 NY",
+   "next": "2026-12-24T21:27:00Z",
+   "last": "2026-12-23T21:27:20Z",
+   "last_status": "ok"
+  },
+  {
+   "name": "Agent team overview refresh",
+   "when": "Hourly :50",
+   "next": "2026-12-24T15:50:00Z",
+   "last": "2026-12-24T14:50:27Z",
+   "last_status": "ok"
   }
  ],
  "threads": [
