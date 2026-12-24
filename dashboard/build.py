@@ -4,6 +4,14 @@ Sources: origin/paper-log (nav, status, decisions, journal), Alpaca PAPER accoun
 research/ memos, setups/, and dashboard/live.json (routines + threads, written by the refresh routine from the
 platform tools, which a plain script cannot reach)."""
 import csv, io, json, os, re, sqlite3, subprocess, sys, datetime as dt
+def _ensure_deps():
+    """Each scheduled run starts in a fresh container: install what the account read needs."""
+    import importlib.util
+    need = [p for m, p in (("alpaca", "alpaca-py"), ("pandas", "pandas")) if importlib.util.find_spec(m) is None]
+    if need:
+        print("installing", " ".join(need), file=sys.stderr)
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", *need], check=False)
+_ensure_deps()
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else os.path.join(ROOT, "dashboard", "index.html")
 
@@ -86,6 +94,9 @@ except ModuleNotFoundError as e:
 except Exception as e:
     acct["error"] = _safe_err(e)
 
+if not acct["ok"]:
+    sys.exit("ERROR: broker account read failed, dashboard NOT rebuilt: " + acct.get("error", "unknown"))
+
 # ---- rule search ledger
 STRICT = {177: "Low accruals", 189: "R&D intensity", 218: "Sales to price (weak pass: mostly an industry bet)"}  # passes of the strict rule-search bar (ledger status 'supported' is broader)
 search = dict(strict=[dict(id=i, title=t) for i, t in STRICT.items()], total=0, by_status={}, supported=[], rounds=[])
@@ -120,6 +131,20 @@ if os.path.exists(pp):
         wins=sum(1 for r in done if r.get("won")), curve=[round(x, 2) for x in __import__("itertools").accumulate(r["pnl"] for r in done)])
 
 live = jload(open(os.path.join(ROOT, "dashboard", "live.json")).read()) if os.path.exists(os.path.join(ROOT, "dashboard", "live.json")) else {}
+# Named thread rows: the platform thread list only shows recent routine runs, so take them from the agent-team data.
+AG = os.environ.get("AGENTS_JSON", "/mnt/project-files/overview/agents.json")
+if live and os.path.exists(AG):
+    try:
+        rows_ = json.load(open(AG)).get("rows", [])
+        smap = dict(working="working", waiting="blocked", ready="review_ready", quiet="done")
+        known = {t["title"]: t for t in live.get("threads", [])}
+        for r in rows_:
+            if r.get("kind") != "Thread" or not r.get("last_at"): continue
+            known[r["name"]] = dict(title=r["name"], state=smap.get(r.get("state"), "done"), last=r["last_at"],
+                doing="(as of %s) %s" % (r["last_at"][:10], r.get("now") or r.get("result") or ""))
+        live["threads"] = list(known.values())
+    except Exception as e:
+        print("agent-team data not used:", type(e).__name__, file=sys.stderr)
 data = dict(built=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M"), rules=rules, journal=journal, account=acct,
     search=search, setups=setups, live=live or {})
 tpl = open(os.path.join(ROOT, "dashboard", "template.html")).read()
