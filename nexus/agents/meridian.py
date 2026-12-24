@@ -69,7 +69,7 @@ def _prior_no_trade_streak(store: Store, account_id: str) -> int:
     return n
 
 
-def settle_pending(store: Store, account_id: str, now: datetime) -> list:
+def settle_pending(store: Store, account_id: str, now: datetime, fallback_marks: dict | None = None) -> list:
     """Buys funded by a sale are placed once the sale has filled and the proceeds exist (the simulator never lends against unfilled sells)."""
     out = []
     for r in store.conn.execute("SELECT run_id, record_json FROM meridian_runs WHERE account_id=? ORDER BY run_at", (account_id,)).fetchall():
@@ -98,6 +98,9 @@ def settle_pending(store: Store, account_id: str, now: datetime) -> list:
             usd = min(Decimal(str(a["usd"])), state.cash * Decimal("0.99"))
             qty = (usd / px).quantize(Decimal("1"), rounding=ROUND_DOWN)
             marks = {i: Decimal(str(bars_known_at(store, i, now)[-1].close)) for i in state.positions if bars_known_at(store, i, now)}
+            for i in state.positions:
+                if i not in marks and fallback_marks and i in fallback_marks:
+                    marks[i] = Decimal(str(fallback_marks[i]))
             if all(i in marks for i in state.positions):         # never let late-settled buys push a name past the position limit
                 nav = state.cash + sum((q * marks[i] for i, q in state.positions.items()), ZERO)
                 room = Decimal(str(position_limit(store))) * nav - state.positions.get(a["instrument_id"], ZERO) * px
@@ -106,7 +109,7 @@ def settle_pending(store: Store, account_id: str, now: datetime) -> list:
                 out.append({"run": r["run_id"], "instrument": a["instrument_id"], "result": "proceeds too small or position limit reached"})
                 continue
             oid = propose_order(store, OrderRequest(account_id, a["instrument_id"], "BUY", str(qty), AGENT, SCORING_VERSION,
-                                                    f"{a['rationale']} (funded by sale of {_sym(a['funded_by'])}, run {r['run_id']})", client_key=key), _stamp(store, now))
+                                                    f"{a['rationale']} (funded by sale of {_sym(a['funded_by'])}, run {r['run_id']})", client_key=key), _stamp(store, now), fallback_marks)
             out.append({"run": r["run_id"], "instrument": a["instrument_id"], "result": current_state(store, oid).value})
     return out
 
@@ -165,7 +168,7 @@ def run_cycle(store: Store, account_id: str, now: datetime, symbols: list[str], 
     today = store.conn.execute("SELECT run_id, record_json FROM meridian_runs WHERE run_id=? OR run_id LIKE ? ORDER BY run_at", (day, day + "-r%")).fetchall()
     prior = today[-1] if today and not _blocked(json.loads(today[-1]["record_json"])) else None
     run_id = prior["run_id"] if prior else (day if not today else f"{day}-r{len(today) + 1}")     # a data-blocked run is superseded by the next attempt
-    settled = settle_pending(store, account_id, now)
+    settled = settle_pending(store, account_id, now, fallback_marks)
     if prior:                                                    # idempotent: finish any unplaced orders, return the stored record
         rec = json.loads(prior["record_json"])
         return {**rec, "execution": _execute(store, rec, now, fallback_marks), "settled": settled, "reused": True}
