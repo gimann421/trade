@@ -246,3 +246,29 @@ def test_pending_orders_are_not_decided_twice(store, clock):
     buys = [a["instrument_id"] for a in first["actions"] if a["side"] == "BUY"]
     again = [a["instrument_id"] for a in second["actions"] if a["side"] == "BUY"]
     assert not set(buys) & set(again) or all(a["post_trade_weight"] <= meridian.position_limit(store) + 1e-6 for a in second["actions"])
+
+
+def test_settled_buy_uses_fallback_marks_for_a_holding_without_bars(store, clock):
+    """A rotation's buy is placed after the sale fills even when the portfolio holds a name the feed cannot price (explicit fallback mark)."""
+    now = world(store, clock, {**STRONG})
+    sh = store.create_account(LedgerKind.SHADOW, "s").account_id
+    store.register_instrument(Instrument(iid("ZZ"), {"x": "ZZ"}, AssetClass.EQUITY, "USD", "America/New_York", capability_tier=CapabilityTier.R3))
+    record_entry(store, sh, "DEPOSIT", now, cash_delta="500")
+    record_entry(store, sh, "ADJUSTMENT", now, instrument_id=iid("ZZ"), qty_delta="10", note="unpriceable by feed")
+    record_entry(store, sh, "ADJUSTMENT", now, instrument_id=iid("DD"), qty_delta="300", note="opening")
+    fb = {iid("ZZ"): Decimal("20")}
+    first = meridian.run_cycle(store, sh, now, list(STRONG), fallback_marks=fb)
+    awaiting = [a for a in first["actions"] if a.get("status") == "awaiting_proceeds"]
+    assert awaiting, first["headline"]
+    sale = next(a for a in first["actions"] if a["side"] == "SELL")
+    oid = store.conn.execute("SELECT order_id FROM orders WHERE account_id=? AND client_key LIKE ?", (sh, f"%{sale['instrument_id']}:SELL")).fetchone()[0]
+    from nexus.domain.enums import OrderState
+    from nexus.orders import transition
+    t = clock.now + timedelta(days=1)
+    clock.now = t
+    px = Decimal(str(series("DD", STRONG["DD"])[-1].close))
+    record_entry(store, sh, "TRADE", t, instrument_id=sale["instrument_id"], qty_delta="-" + sale["quantity"], price=str(px),
+                 cash_delta=str(Decimal(sale["quantity"]) * px), ref=oid, note="test fill", actor="simulator")
+    transition(store, oid, OrderState.FILLED, t, {"fill_qty": sale["quantity"]})
+    out = meridian.settle_pending(store, sh, t, fb)
+    assert out and out[0]["result"] == "ACCEPTED_BY_SIMULATOR", out                 # not REJECTED for an unpriceable NAV
