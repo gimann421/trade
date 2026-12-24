@@ -260,6 +260,23 @@ def check_plan(orders: list[dict], state, limits) -> list[dict]:
     return checked
 
 
+def price_held_names(prices: dict, held, fetch=None, days: int = 10) -> dict:
+    """prices plus the latest daily close for held names that have none (a name that left the S&P 500 is no
+    longer in the priced universe but its shares must still be able to exit). Failures leave it unpriced."""
+    missing = sorted(s for s in held if not prices.get(s))
+    if not missing:
+        return prices
+    fetch = fetch or fetch_closes
+    try:
+        end = pd.Timestamp.now("UTC").tz_localize(None).normalize()
+        closes = fetch(missing, end - pd.Timedelta(days=days), end)
+        latest = closes.ffill().iloc[-1].dropna().to_dict()
+    except Exception as exc:
+        print(f"  NOTE: could not price held names {missing} ({type(exc).__name__}); leaving them alone", file=sys.stderr)
+        return prices
+    return {**prices, **{s: float(p) for s, p in latest.items() if p and p > 0}}
+
+
 def place_sleeve_orders(rule: str, picks: list[str], prices: dict[str, float], allocation_pct: float, label: str,
                         reasoning, hypothesis_id: int | None = None, time_in_force=None, client=None, stop_check=None) -> dict:
     """Move the rule's sleeve (its own shares, found through core.sleeves) to an equal-weight book of
@@ -298,6 +315,7 @@ def place_sleeve_orders(rule: str, picks: list[str], prices: dict[str, float], a
     except Exception:
         other_open = {}                       # the broker's own wash check still applies; it is handled per order below
     state = account_state(client)
+    prices = price_held_names(prices, shares)
     unpriced = sorted(s for s in set(picks) | set(shares) if not prices.get(s))
     from core.risk import load_risk_limits
     limits = load_risk_limits()
