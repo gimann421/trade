@@ -299,13 +299,21 @@ def test_planned_orders_fit_the_order_and_position_caps(monkeypatch):
     assert [o["qty"] for o in pr.plan_orders(["B"], {"B": 10.0}, {}, set(), 100_000, max_order=5000)] == [500]
 
 
-def test_split_factor_reads_a_clean_split_ratio_from_the_account_position():
-    assert sleeves.split_factor(4.0, 32.0) == 8.0
-    assert sleeves.split_factor(4.0, 4.0) == 1.0          # not split yet (or no split)
-    assert sleeves.split_factor(4.0, 2.0) == 0.5          # 1-for-2 reverse split
-    assert sleeves.split_factor(4.0, 13.0) == 1.0         # unrelated mismatch stays untouched
-    assert sleeves.split_factor(4.0, None) == 1.0
-    assert sleeves.apply_split_factors({"SNDK": 1.0, "AAPL": 2.0}, {"SNDK": 8.0}) == {"SNDK": 8.0, "AAPL": 2.0}
+def test_sleeve_shares_scale_only_orders_filled_before_the_split():
+    from datetime import date
+
+    def order(side, qty, day):
+        return SimpleNamespace(symbol="SNDK", side=side, filled_qty=str(qty), filled_at=pd.Timestamp(day, tz="UTC"))
+    splits = {"SNDK": [(date(2026, 11, 20), 8.0)]}
+    # the real SNDK history of the 3-day rule: 1 share before the 8-for-1 split, then 5 / -6 / 5 after it
+    h3 = [order("buy", 1, "2026-10-22"), order("sell", 1, "2026-10-29"), order("buy", 1, "2026-11-03"),
+          order("buy", 5, "2026-11-24"), order("sell", 6, "2026-11-30"), order("buy", 5, "2026-12-14")]
+    assert sleeves.sleeve_shares(h3, splits) == {"SNDK": 12.0}          # 1 * 8 + 5 - 6 + 5
+    assert sleeves.sleeve_shares(h3) == {"SNDK": 5.0}                   # without split data: raw order units
+    # an order on the ex-date itself is already in the new units
+    assert sleeves.sleeve_shares([order("buy", 3, "2026-11-20")], splits) == {"SNDK": 3.0}
+    # a 1-for-5 reverse split
+    assert sleeves.sleeve_shares([order("buy", 10, "2026-01-05")], {"SNDK": [(date(2026, 2, 1), 0.2)]}) == {"SNDK": 2.0}
 
 
 def test_stored_snapshot_is_put_on_the_split_adjusted_footing():

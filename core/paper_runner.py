@@ -304,9 +304,7 @@ def place_sleeve_orders(rule: str, picks: list[str], prices: dict[str, float], a
     pending = open_orders(history)
     if pending:
         return {"orders": [], "skipped": f"{len(pending)} earlier order(s) of this rule are still open", "unpriced": []}
-    shares = sleeve_shares(history)
-    from core.sleeves import apply_split_factors
-    shares = apply_split_factors(shares, account_split_factors(client, shares))
+    shares = sleeve_shares(history, split_events(history))
     used_ids = {str(o.client_order_id) for o in history}
     try:
         other_open = {}
@@ -377,20 +375,36 @@ def execute_signal_orders(cfg: dict, status: dict, price: float, session: pd.Tim
 
 # --- command line -------------------------------------------------------------------------
 
-def account_split_factors(client, symbols) -> dict[str, float]:
-    """Split ratio per symbol: the account's share count against what every tracked rule's orders add up to."""
-    from core.sleeves import rule_orders, sleeve_shares, split_factor
-
-    held = {p.symbol: float(p.qty) for p in client.get_all_positions() if p.symbol in set(symbols)}
-    if not held:
+def split_events(orders, since="2026-01-01") -> dict:
+    """{symbol: [(ex_date, ratio)]} for the stock splits (forward or reverse) of every symbol the orders touched,
+    from Alpaca's corporate actions. An 8-for-1 split is (date, 8.0); a 1-for-5 reverse split is (date, 0.2).
+    If the lookup fails, no split is applied and a note is printed."""
+    import os
+    from datetime import date
+    symbols = sorted({o.symbol for o in orders if float(o.filled_qty or 0)})
+    if not symbols:
         return {}
-    total: dict[str, float] = {}
-    for cfg in load_tracked():
-        for symbol, qty in sleeve_shares(rule_orders(client, cfg["rule"])).items():
-            if symbol in held:
-                total[symbol] = total.get(symbol, 0.0) + qty
-    factors = {s: split_factor(total.get(s, 0.0), q) for s, q in held.items()}
-    return {s: f for s, f in factors.items() if f != 1.0}
+    try:
+        from alpaca.data.historical.corporate_actions import CorporateActionsClient
+        from alpaca.data.requests import CorporateActionsRequest
+        from core.config import load_paper_keys
+        keys = load_paper_keys()
+        client = CorporateActionsClient(keys.api_key, keys.secret_key)
+        found: dict = {}
+        for i in range(0, len(symbols), 100):
+            request = CorporateActionsRequest(symbols=symbols[i:i + 100], start=date.fromisoformat(since),
+                                              end=date.today() + timedelta(days=30),
+                                              types=["forward_split", "reverse_split"])
+            for rows in client.get_corporate_actions(request).data.values():
+                for row in rows:
+                    get = (lambda k, r=row: r[k]) if isinstance(row, dict) else (lambda k, r=row: getattr(r, k))
+                    old, new = float(get("old_rate")), float(get("new_rate"))
+                    if old > 0 and new > 0:
+                        found.setdefault(get("symbol"), []).append((get("ex_date"), new / old))
+        return found
+    except Exception as exc:
+        print(f"  NOTE: could not read stock splits ({type(exc).__name__}: {exc}); sleeves are counted in order units", file=sys.stderr)
+        return {}
 
 
 def load_tracked() -> list[dict]:
@@ -439,9 +453,8 @@ def main(argv=None) -> int:
         from core.sleeves import rule_orders, sleeve_shares
         client = get_paper_client()
         state, limits = account_state(client), load_risk_limits()
-        held = sleeve_shares(rule_orders(client, args.rule))
-        from core.sleeves import apply_split_factors
-        held = apply_split_factors(held, account_split_factors(client, held))
+        history = rule_orders(client, args.rule)
+        held = sleeve_shares(history, split_events(history))
         managed = set(held)
         prices = fetch_closes(sorted(set(status["holdings"]) | managed), session - pd.Timedelta(days=10), session).iloc[-1].to_dict()
         checked = check_plan(plan_orders(status["holdings"], prices, held, managed, state.equity * allocation / 100), state, limits)
