@@ -1,6 +1,6 @@
 {
- "asof": "2026-12-24",
- "benchmark_nav": 102803.7024600823,
+ "asof": "2026-12-28",
+ "benchmark_nav": 102767.10837414538,
  "decisions": 17,
  "decisions_changed_since_recorded": [
   {
@@ -23,6 +23,15 @@
     "CTVA",
     "PCAR",
     "STZ"
+   ]
+  },
+  {
+   "decision_date": "2026-11-03",
+   "recomputed_only": [
+    "NFLX"
+   ],
+   "stored_only": [
+    "BKR"
    ]
   },
   {
@@ -53,11 +62,13 @@
    "decision_date": "2026-11-16",
    "recomputed_only": [
     "CVNA",
-    "F"
+    "F",
+    "INTC"
    ],
    "stored_only": [
     "BLDR",
-    "CTVA"
+    "CTVA",
+    "MKC"
    ]
   },
   {
@@ -142,7 +153,7 @@
    ]
   }
  ],
- "excess_return": 0.10627704527011828,
+ "excess_return": 0.1070649812490374,
  "first_decision": "2026-10-16",
  "holdings": [
   "COHR",
@@ -160,10 +171,10 @@
  ],
  "kind": "snapshot",
  "last_decision": "2026-12-24",
- "nav": 113729.37620036825,
+ "nav": 113769.86690524104,
  "rule": "stock_rev5_h3_band40_vixscale",
  "start": "2026-10-16",
  "state": "running",
  "strategy_rule": "rev5_h3_band40_vixscale_s",
- "total_return": 0.13729376200368248
+ "total_return": 0.13769866905241046
 }
