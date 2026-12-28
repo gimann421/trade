@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-28",
- "benchmark_nav": 102767.10837414535,
+ "benchmark_nav": 102767.10837414538,
  "decisions": 17,
  "decisions_changed_since_recorded": [
   {
@@ -147,7 +147,7 @@
    ]
   }
  ],
- "excess_return": 0.11615531540282054,
+ "excess_return": 0.11615531540282031,
  "first_decision": "2026-10-16",
  "holdings": [
   "COHR",
