@@ -53,38 +53,35 @@ def rule_orders(client, rule: str, since="2026-01-01") -> list:
     return found
 
 
-def sleeve_shares(orders) -> dict[str, float]:
-    """Shares the rule holds now: filled buys minus filled sells, zero positions dropped."""
+def _fill_date(order):
+    """Date (UTC) the order filled; falls back to when it was submitted."""
+    stamp = getattr(order, "filled_at", None) or getattr(order, "submitted_at", None) or getattr(order, "created_at", None)
+    return pd.Timestamp(stamp).tz_convert("UTC").date() if stamp is not None else None
+
+
+def split_ratio(symbol: str, filled_on, splits: dict | None) -> float:
+    """Factor that turns shares bought or sold on filled_on into today's share units: the product of the
+    ratios of the symbol's splits whose ex-date is after that day (an 8-for-1 split gives 8)."""
+    ratio = 1.0
+    for ex_date, factor in (splits or {}).get(symbol, ()):
+        if filled_on is not None and filled_on < ex_date:
+            ratio *= factor
+    return ratio
+
+
+def sleeve_shares(orders, splits: dict | None = None) -> dict[str, float]:
+    """Shares the rule holds now, in today's share units: filled buys minus filled sells, zero positions dropped.
+
+    splits maps a symbol to [(ex_date, ratio)]; an order filled before a split's ex-date is scaled by its ratio,
+    so a mix of pre- and post-split orders adds up to what the account holds."""
     shares: dict[str, float] = {}
     for o in orders:
         filled = float(o.filled_qty or 0)
         if filled:
+            filled *= split_ratio(o.symbol, _fill_date(o), splits)
             shares[o.symbol] = shares.get(o.symbol, 0.0) + (filled if _side(o) == "buy" else -filled)
     return {s: q for s, q in sorted(shares.items()) if abs(q) > 1e-9}
 
 
 def open_orders(orders) -> list:
     return [o for o in orders if _status(o) in OPEN_STATES]
-
-
-def split_factor(order_total: float, account_qty: float | None, tolerance: float = 0.01) -> float:
-    """Share-count change a stock split made to the account's position since the orders were filled.
-
-    Alpaca multiplies the held quantity at a split but leaves old orders' filled_qty as they were, so a
-    sleeve rebuilt from orders is off by the split ratio. When the account holds a clean whole-number
-    multiple (or 1/n, for a reverse split) of what all rules' orders add up to, that ratio is the factor;
-    anything else (no position yet, an unrelated mismatch) gives 1.0 and leaves the counts alone."""
-    if not account_qty or order_total <= 0 or account_qty <= 0:
-        return 1.0
-    ratio = account_qty / order_total
-    n = round(ratio)
-    if 2 <= n <= 100 and abs(ratio - n) <= tolerance * n:
-        return float(n)
-    n = round(1.0 / ratio)
-    if 2 <= n <= 100 and abs(1.0 / ratio - n) <= tolerance * n:
-        return 1.0 / n
-    return 1.0
-
-
-def apply_split_factors(shares: dict[str, float], factors: dict[str, float]) -> dict[str, float]:
-    return {s: q * factors.get(s, 1.0) for s, q in shares.items()}
