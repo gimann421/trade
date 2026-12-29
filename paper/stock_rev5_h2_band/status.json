@@ -1,6 +1,6 @@
 {
- "asof": "2026-12-28",
- "benchmark_nav": 102356.1621731715,
+ "asof": "2026-12-29",
+ "benchmark_nav": 102196.84061630178,
  "decisions": 26,
  "decisions_changed_since_recorded": [
   {
@@ -160,7 +160,7 @@
   {
    "decision_date": "2026-12-03",
    "recomputed_only": [
-    "ORLY"
+    "FE"
    ],
    "stored_only": [
     "FIS",
@@ -213,7 +213,7 @@
   {
    "decision_date": "2026-12-21",
    "recomputed_only": [
-    "ZBH"
+    "TTWO"
    ],
    "stored_only": [
     "BLDR",
@@ -230,7 +230,7 @@
    ]
   }
  ],
- "excess_return": 0.08913785586636447,
+ "excess_return": 0.08427693804077685,
  "first_decision": "2026-10-15",
  "holdings": [
   "ADSK",
@@ -286,10 +286,10 @@
  ],
  "kind": "snapshot",
  "last_decision": "2026-12-28",
- "nav": 111479.97100399788,
+ "nav": 110809.67742088498,
  "rule": "stock_rev5_h2_band",
  "start": "2026-10-15",
  "state": "running",
  "strategy_rule": "rev5_h2_band_s",
- "total_return": 0.11479971003997891
+ "total_return": 0.10809677420884989
 }

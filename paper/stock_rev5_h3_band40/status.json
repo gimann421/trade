@@ -1,6 +1,6 @@
 {
- "asof": "2026-12-28",
- "benchmark_nav": 102767.10837414538,
+ "asof": "2026-12-29",
+ "benchmark_nav": 102607.11892832132,
  "decisions": 17,
  "decisions_changed_since_recorded": [
   {
@@ -85,7 +85,7 @@
   {
    "decision_date": "2026-11-30",
    "recomputed_only": [
-    "AMT",
+    "CHD",
     "EIX",
     "MSFT",
     "NOW",
@@ -147,7 +147,7 @@
    ]
   }
  ],
- "excess_return": 0.11615531540282031,
+ "excess_return": 0.10535949945243628,
  "first_decision": "2026-10-16",
  "holdings": [
   "COHR",
@@ -165,10 +165,10 @@
  ],
  "kind": "snapshot",
  "last_decision": "2026-12-24",
- "nav": 114704.05426038004,
+ "nav": 113417.75361886584,
  "rule": "stock_rev5_h3_band40",
  "start": "2026-10-16",
  "state": "running",
  "strategy_rule": "rev5_h3_band40_s",
- "total_return": 0.1470405426038004
+ "total_return": 0.13417753618865835
 }
