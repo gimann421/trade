@@ -1,7 +1,7 @@
 {
- "asof": "2026-12-29",
- "benchmark_nav": 102196.84061630178,
- "decisions": 26,
+ "asof": "2026-12-30",
+ "benchmark_nav": 101245.89586837131,
+ "decisions": 27,
  "decisions_changed_since_recorded": [
   {
    "decision_date": "2026-10-15",
@@ -193,8 +193,11 @@
   },
   {
    "decision_date": "2026-12-15",
-   "recomputed_only": [],
+   "recomputed_only": [
+    "MCO"
+   ],
    "stored_only": [
+    "BEN",
     "BLDR"
    ]
   },
@@ -202,9 +205,11 @@
    "decision_date": "2026-12-17",
    "recomputed_only": [
     "BF.B",
+    "LOW",
     "NVR"
    ],
    "stored_only": [
+    "BEN",
     "BLDR",
     "HBAN",
     "OMC"
@@ -230,38 +235,36 @@
    ]
   }
  ],
- "excess_return": 0.08427693804077685,
+ "excess_return": 0.07909446129951081,
  "first_decision": "2026-10-15",
  "holdings": [
   "ADSK",
   "AMAT",
-  "AMD",
   "AWK",
-  "BBY",
   "BF.B",
+  "BKNG",
   "CCL",
   "CDNS",
   "CIEN",
   "CLX",
   "COHR",
   "CRM",
-  "DDOG",
   "DHI",
   "EBAY",
   "EL",
+  "EXE",
   "EXPE",
-  "FLEX",
+  "FSLR",
   "HAS",
   "HD",
+  "HOOD",
   "INCY",
-  "IT",
   "JBL",
   "KEYS",
   "KLAC",
   "KMB",
   "LEN",
   "LITE",
-  "LOW",
   "LRCX",
   "MAS",
   "MPWR",
@@ -269,27 +272,29 @@
   "MU",
   "NCLH",
   "NVR",
+  "ORCL",
   "PHM",
   "Q",
-  "RCL",
+  "RDDT",
   "RKT",
+  "SKYD",
   "SNDK",
   "SNPS",
   "STZ",
   "SWKS",
   "TER",
   "TGT",
+  "UBER",
   "ULTA",
   "WSM",
-  "WST",
-  "YUM"
+  "WST"
  ],
  "kind": "snapshot",
- "last_decision": "2026-12-28",
- "nav": 110809.67742088498,
+ "last_decision": "2026-12-30",
+ "nav": 109253.88546086651,
  "rule": "stock_rev5_h2_band",
  "start": "2026-10-15",
  "state": "running",
  "strategy_rule": "rev5_h2_band_s",
- "total_return": 0.10809677420884989
+ "total_return": 0.09253885460866518
 }

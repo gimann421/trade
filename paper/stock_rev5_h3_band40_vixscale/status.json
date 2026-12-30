@@ -1,7 +1,7 @@
 {
- "asof": "2026-12-29",
- "benchmark_nav": 102607.11892832132,
- "decisions": 17,
+ "asof": "2026-12-30",
+ "benchmark_nav": 101652.31647634514,
+ "decisions": 18,
  "decisions_changed_since_recorded": [
   {
    "decision_date": "2026-10-21",
@@ -151,30 +151,77 @@
     "BLDR",
     "OMC"
    ]
+  },
+  {
+   "decision_date": "2026-12-21",
+   "recomputed_only": [
+    "COO"
+   ],
+   "stored_only": [
+    "ZBH"
+   ]
   }
  ],
- "excess_return": 0.10290620546197893,
+ "excess_return": 0.09911096714222167,
  "first_decision": "2026-10-16",
  "holdings": [
+  "ALB",
+  "AMAT",
+  "BAX",
+  "BKNG",
+  "CEG",
+  "CIEN",
   "COHR",
+  "COIN",
+  "CSGP",
+  "CVNA",
+  "DECK",
   "EBAY",
+  "EQT",
+  "EXE",
+  "EXPE",
+  "FICO",
+  "FIS",
+  "FSLR",
+  "GLW",
+  "GOOG",
+  "GOOGL",
+  "GPN",
+  "HAS",
   "HD",
-  "HRL",
+  "HOOD",
+  "IBKR",
+  "KEYS",
+  "LEN",
   "LITE",
-  "LLY",
   "LRCX",
+  "META",
+  "MRVL",
   "MU",
+  "NCLH",
   "NKE",
-  "PFE",
+  "ON",
+  "ORCL",
+  "RDDT",
+  "RKT",
+  "SKYD",
   "SNPS",
-  "TER"
+  "STZ",
+  "TER",
+  "TTWO",
+  "UBER",
+  "ULTA",
+  "VST",
+  "VTRS",
+  "VYLR",
+  "XYZ"
  ],
  "kind": "snapshot",
- "last_decision": "2026-12-24",
- "nav": 113166.02819062085,
+ "last_decision": "2026-12-30",
+ "nav": 111727.17587456289,
  "rule": "stock_rev5_h3_band40_vixscale",
  "start": "2026-10-16",
  "state": "running",
  "strategy_rule": "rev5_h3_band40_vixscale_s",
- "total_return": 0.1316602819062085
+ "total_return": 0.1172717587456289
 }
