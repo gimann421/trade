@@ -1,8 +1,17 @@
 {
- "asof": "2026-12-30",
- "benchmark_nav": 101652.31647634514,
+ "asof": "2026-12-31",
+ "benchmark_nav": 100742.4031083008,
  "decisions": 18,
  "decisions_changed_since_recorded": [
+  {
+   "decision_date": "2026-10-16",
+   "recomputed_only": [
+    "TSLA"
+   ],
+   "stored_only": [
+    "ARE"
+   ]
+  },
   {
    "decision_date": "2026-10-21",
    "recomputed_only": [
@@ -17,9 +26,11 @@
    "recomputed_only": [
     "COIN",
     "ESS",
-    "FOX"
+    "FOX",
+    "FOXA"
    ],
    "stored_only": [
+    "ARE",
     "CTVA",
     "PCAR",
     "STZ"
@@ -35,25 +46,14 @@
    ]
   },
   {
-   "decision_date": "2026-11-06",
-   "recomputed_only": [
-    "LII"
-   ],
-   "stored_only": [
-    "AMAT"
-   ]
-  },
-  {
    "decision_date": "2026-11-11",
    "recomputed_only": [
     "ABT",
-    "CBRE",
     "DVA",
     "FTNT"
    ],
    "stored_only": [
     "BLDR",
-    "FANG",
     "SRE",
     "TAP"
    ]
@@ -139,7 +139,7 @@
    ],
    "stored_only": [
     "CAT",
-    "GNRC"
+    "SYK"
    ]
   },
   {
@@ -162,7 +162,7 @@
    ]
   }
  ],
- "excess_return": 0.09911096714222167,
+ "excess_return": 0.098221806988259,
  "first_decision": "2026-10-16",
  "holdings": [
   "ALB",
@@ -218,10 +218,10 @@
  ],
  "kind": "snapshot",
  "last_decision": "2026-12-30",
- "nav": 111727.17587456289,
+ "nav": 110637.50398193771,
  "rule": "stock_rev5_h3_band40_vixscale",
  "start": "2026-10-16",
  "state": "running",
  "strategy_rule": "rev5_h3_band40_vixscale_s",
- "total_return": 0.1172717587456289
+ "total_return": 0.10637503981937702
 }
