@@ -29,10 +29,41 @@ def _get(url: str, headers=HEADERS, timeout: int = 60) -> bytes:
     return urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=timeout).read()
 
 
-def load_constituents() -> dict[str, int]:
-    """Current S&P 500 symbol -> CIK."""
-    text = _get(CONSTITUENTS_URL, headers={}).decode()
-    return {r["Symbol"].strip(): int(r["CIK"]) for r in csv.DictReader(io.StringIO(text)) if r.get("CIK")}
+TICKERS_URL = "https://www.sec.gov/files/company_tickers.json"
+
+
+def _sec_headers() -> dict:
+    """The SEC wants a contact in the user agent; it comes from SEC_CONTACT and is never printed."""
+    import os
+    contact = os.environ.get("SEC_CONTACT", "").strip()
+    return {"User-Agent": f"trade-research {contact}".strip(), "Accept-Encoding": "identity"}
+
+
+def constituents_from_membership(tickers, listing: dict) -> dict[str, int]:
+    """Symbol -> CIK for the given tickers, from the SEC's ticker list (names the list lacks are left out)."""
+    by_ticker = {}
+    for row in listing.values():
+        by_ticker.setdefault(str(row["ticker"]).upper().replace("-", "."), int(row["cik_str"]))
+    out = {}
+    for t in sorted(tickers):
+        cik = by_ticker.get(t.upper().replace("-", "."))
+        if cik is not None:
+            out[t] = cik
+    return out
+
+
+def load_constituents(fetch=_get) -> dict[str, int]:
+    """Current S&P 500 symbol -> CIK. The old constituent file went away (HTTP 404); when it fails, the current
+    members come from the saved membership file and their CIKs from the SEC's ticker list."""
+    try:
+        text = fetch(CONSTITUENTS_URL, headers={}).decode()
+        return {r["Symbol"].strip(): int(r["CIK"]) for r in csv.DictReader(io.StringIO(text)) if r.get("CIK")}
+    except Exception as exc:
+        print(f"  NOTE: constituent file unavailable ({exc}); using saved members and the SEC ticker list")
+    from core.universe import load_membership
+    members = load_membership().iloc[-1]
+    listing = json.loads(fetch(TICKERS_URL, headers=_sec_headers()).decode())
+    return constituents_from_membership(members, listing)
 
 
 def earnings_rows(block: dict) -> list[dict]:

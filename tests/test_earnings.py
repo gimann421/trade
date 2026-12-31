@@ -86,3 +86,22 @@ def test_active_matrix_targets_and_hold_returns():
     market_cum = np.array([1.0005 ** t for t in range(len(index))])
     got = ed.hold_returns(close, market_cum, np.array([3, len(index) - 2]), np.array([0, 0]), hold=4)
     assert got[0] == pytest.approx(1.01 ** 4 - 1 - (1.0005 ** 4 - 1)) and np.isnan(got[1])
+
+
+def test_constituents_fall_back_to_members_and_sec_listing(monkeypatch, tmp_path):
+    import json
+    import pandas as pd
+    from core import universe
+    path = tmp_path / "m.csv"
+    pd.DataFrame({"date": ["2026-01-02", "2026-12-07"], "tickers": ["AAA,OLD", "AAA,BRK.B,ZZZ"]}).to_csv(path, index=False)
+    monkeypatch.setattr(universe, "MEMBERS_PATH", path)
+    monkeypatch.setattr(universe, "load_membership", lambda p=path: pd.Series(
+        {pd.Timestamp("2026-12-07"): frozenset(["AAA", "BRK.B", "ZZZ"])}))
+    listing = {"0": {"cik_str": 1, "ticker": "AAA"}, "1": {"cik_str": 2, "ticker": "BRK-B"}}
+
+    def fetch(url, headers=None):
+        if url == edgar.CONSTITUENTS_URL:
+            raise OSError("HTTP Error 404")
+        return json.dumps(listing).encode()
+
+    assert edgar.load_constituents(fetch) == {"AAA": 1, "BRK.B": 2}
