@@ -1,16 +1,15 @@
 {
- "asof": "2026-12-30",
- "benchmark_nav": 98774.59215349995,
+ "asof": "2026-12-31",
+ "benchmark_nav": 97942.23924824453,
  "caveat": "Unconfirmed lead: the mirror of a pre-registered rule, found after the results were seen (in-sample placebo 0.91, below the 0.95 bar; OOS +6.1%). Universe is current S&P 500 members that report debt proceeds or repayments (survivorship). 263 hypotheses tested.",
- "decisions": 1,
- "excess_return": 0.011392214783883192,
+ "decisions": 2,
+ "excess_return": 0.010524894486559688,
  "first_decision": "2026-11-30",
  "holdings": [
   "ADSK",
   "AEE",
   "AEP",
   "ATO",
-  "AVGO",
   "BALL",
   "BAX",
   "BRO",
@@ -34,6 +33,7 @@
   "HSIC",
   "HSY",
   "HUBB",
+  "ILMN",
   "IT",
   "J",
   "LLY",
@@ -60,13 +60,13 @@
   "YUM",
   "ZBRA"
  ],
- "last_decision": "2026-11-30",
- "membership_last_row": "2026-12-30",
- "nav": 99899.8535225031,
+ "last_decision": "2026-12-31",
+ "membership_last_row": "2026-12-31",
+ "nav": 98973.07098210968,
  "rule": "stock_debtissuance_quintile",
- "scored": 264,
+ "scored": 263,
  "start": "2026-11-01",
  "state": "running",
  "strategy_rule": "debtissuance_quintile",
- "total_return": -0.0010014647749690964
+ "total_return": -0.010269290178903212
 }
